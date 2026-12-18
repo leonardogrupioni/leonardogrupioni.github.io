@@ -27,7 +27,7 @@ export function SiteHeader({ name, nav }: { name: string; nav: NavItem[] }) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-2.5 py-1 whitespace-nowrap transition-colors ${
+                className={`rounded-full px-2.5 py-1.5 whitespace-nowrap transition-colors ${
                   active ? "text-[var(--fg)]" : "text-muted hover:text-[var(--fg)]"
                 }`}
               >

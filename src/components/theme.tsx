@@ -22,7 +22,7 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(dark ? "light" : "dark")}
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      className="grid size-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-[var(--fg)]"
+      className="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-[var(--fg)]"
     >
       <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
         {mounted && dark ? (

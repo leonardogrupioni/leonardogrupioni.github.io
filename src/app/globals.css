@@ -8,16 +8,17 @@
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
   /* One accent, a nod to the forest. Change these two to rebrand the site. */
-  --color-accent: oklch(0.56 0.12 160);
-  --color-accent-soft: oklch(0.56 0.12 160 / 0.1);
+  --color-accent: oklch(0.52 0.12 160);
+  --color-accent-soft: oklch(0.52 0.12 160 / 0.1);
 }
 
 @layer base {
   :root {
     --bg: oklch(0.99 0.002 100);
     --fg: oklch(0.2 0.005 260);
-    --muted: oklch(0.52 0.01 260);
-    --faint: oklch(0.68 0.008 260);
+    /* Contrast on --bg (WCAG AA needs 4.5): muted ~7, faint ~4.7 */
+    --muted: oklch(0.45 0.01 260);
+    --faint: oklch(0.55 0.008 260);
     --line: oklch(0.91 0.004 260);
     --surface: oklch(0.97 0.003 100);
     color-scheme: light;
@@ -25,8 +26,8 @@
   .dark {
     --bg: oklch(0.16 0.004 260);
     --fg: oklch(0.93 0.004 260);
-    --muted: oklch(0.68 0.008 260);
-    --faint: oklch(0.52 0.008 260);
+    --muted: oklch(0.72 0.008 260);
+    --faint: oklch(0.61 0.008 260);
     --line: oklch(0.26 0.006 260);
     --surface: oklch(0.2 0.005 260);
     --color-accent: oklch(0.76 0.12 160);
