@@ -9,6 +9,7 @@ npm install
 npm run dev        # http://localhost:3000, also shows drafts
 npm run build      # static site in ./out
 npm start          # serve ./out
+npm run og         # regenerate the share image and touch icon (after changing name/roles)
 ```
 
 ## Editing content
@@ -31,7 +32,7 @@ To add something, copy the `_template.md` in that folder, rename it (the file na
 - **Own page or not**: if the Markdown body is empty, the item is only listed; with a body it gets its own page.
 - **Drafts**: `draft: true` shows in `npm run dev` only.
 - **External articles** (Medium, LinkedIn...): set `externalUrl` in a writing entry and leave the body empty.
-- **Files**: put PDFs in `public/docs/` and images in `public/img/`, then link them as `/docs/file.pdf` or `/img/file.png`.
+- **Files**: put PDFs in `public/docs/` and images in `public/img/`, then link them as `/docs/file.pdf` or `/img/file.png`. Everything in `public/` is public: never put documents with ID numbers there (use the gitignored `private/` folder).
 - **Dates**: `"2026"`, `"2026-07"` or `"2026-07-15"`.
 - Markdown supports GFM tables, code highlighting and math (`$x^2$`, `$$...$$`).
 - Empty sections hide themselves from the navigation.
