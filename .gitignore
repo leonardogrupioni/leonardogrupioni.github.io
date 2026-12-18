@@ -5,3 +5,6 @@ next-env.d.ts
 *.tsbuildinfo
 .DS_Store
 .env*
+
+# Local-only files that must never be published (e.g. documents with ID numbers)
+private/
