@@ -1,18 +1,24 @@
 import Link from "next/link";
 import { isExternal } from "@/lib/format";
+import { localize, type Locale } from "@/lib/i18n";
 
-/** Internal links use next/link; external links and files open in a new tab. */
+/**
+ * Internal links use next/link; external links and files open in a new tab.
+ * With `locale`, internal paths written in English ("/research/") point to that language's page.
+ */
 export function SmartLink({
   href,
   children,
   className,
   rel,
+  locale,
 }: {
   href: string;
   children: React.ReactNode;
   className?: string;
   /** Extra rel values, e.g. "me" for profiles that identify the site owner. */
   rel?: string;
+  locale?: Locale;
 }) {
   if (isExternal(href) || /\.(pdf|zip)$/i.test(href)) {
     const newTab = !href.startsWith("mailto:");
@@ -24,7 +30,7 @@ export function SmartLink({
     );
   }
   return (
-    <Link href={href} className={className}>
+    <Link href={locale ? localize(href, locale) : href} className={className}>
       {children}
     </Link>
   );
@@ -42,7 +48,7 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
 export function Section({
   title,
   href,
-  linkLabel = "View all",
+  linkLabel,
   children,
   i = 0,
 }: {
@@ -68,14 +74,22 @@ export function Section({
 }
 
 /** Plain text links separated by dots: "PDF · Code · Slides". */
-export function Links({ links, className = "mt-2" }: { links: { label: string; url: string }[]; className?: string }) {
+export function Links({
+  links,
+  locale,
+  className = "mt-2",
+}: {
+  links: { label: string; url: string }[];
+  locale: Locale;
+  className?: string;
+}) {
   if (!links.length) return null;
   return (
     <p className={`text-sm text-muted ${className}`}>
       {links.map((l, i) => (
         <span key={l.url + l.label}>
           {i > 0 && <span className="text-faint"> · </span>}
-          <SmartLink href={l.url} className="link">
+          <SmartLink href={l.url} className="link" locale={locale}>
             {l.label}
           </SmartLink>
         </span>

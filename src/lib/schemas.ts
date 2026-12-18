@@ -9,28 +9,44 @@ export const dateString = z.preprocess(
   z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, 'Use "YYYY", "YYYY-MM" or "YYYY-MM-DD"'),
 );
 
+/**
+ * Text shown on the site. Write a plain string when it reads the same in both languages,
+ * or `{ en: "...", pt: "..." }` to translate it.
+ */
+export const text = z.union([z.string(), z.object({ en: z.string(), pt: z.string() }).strict()]);
+
+export type Localized = { en: string; pt: string };
+/** The type of a parsed entry once every `{ en, pt }` has been replaced by one language. */
+export type Resolve<T> = T extends Localized
+  ? string
+  : T extends (infer U)[]
+    ? Resolve<U>[]
+    : T extends object
+      ? { [K in keyof T]: Resolve<T[K]> }
+      : T;
+
 export const link = z.object({
-  label: z.string(),
+  label: text,
   url: z.string(),
 });
 
 const base = {
-  title: z.string(),
+  title: text,
   draft: z.boolean().default(false),
-  tags: z.array(z.string()).default([]),
+  tags: z.array(text).default([]),
   links: z.array(link).default([]),
 };
 
 export const projectSchema = z.object({
   ...base,
-  summary: z.string(),
+  summary: text,
   date: dateString,
   endDate: z.union([dateString, z.literal("present")]).optional(),
   /** Where it was built: "Peacore", "PUC-SP", "Personal"... */
-  context: z.string().optional(),
-  role: z.string().optional(),
+  context: text.optional(),
+  role: text.optional(),
   stack: z.array(z.string()).default([]),
-  highlight: z.string().optional(),
+  highlight: text.optional(),
   featured: z.boolean().default(false),
   image: z.string().optional(),
 });
@@ -39,16 +55,16 @@ export const publicationSchema = z.object({
   ...base,
   authors: z.array(z.string()).default([]),
   /** Short venue label shown in lists, e.g. "WCAMA @ CSBC 2026". */
-  venue: z.string(),
-  venueFull: z.string().optional(),
+  venue: text,
+  venueFull: text.optional(),
   year: z.number(),
   date: dateString.optional(),
   type: z.enum(["conference", "workshop", "journal", "thesis", "preprint", "manuscript"]),
   status: z.enum(["published", "accepted", "under-review", "in-preparation"]).default("published"),
-  award: z.string().optional(),
+  award: text.optional(),
   /** Small extra note, e.g. "Co-author" or "Targeting ICML 2027". */
-  note: z.string().optional(),
-  summary: z.string().optional(),
+  note: text.optional(),
+  summary: text.optional(),
   bibtex: z.string().optional(),
   featured: z.boolean().default(false),
 });
@@ -56,49 +72,49 @@ export const publicationSchema = z.object({
 export const writingSchema = z.object({
   ...base,
   date: dateString,
-  summary: z.string().optional(),
+  summary: text.optional(),
   /** If set, the post lives elsewhere (Medium, LinkedIn, a magazine...) and the list links out. */
   externalUrl: z.string().optional(),
-  publisher: z.string().optional(),
+  publisher: text.optional(),
   lang: z.string().optional(),
 });
 
 export const talkSchema = z.object({
   ...base,
-  event: z.string(),
+  event: text,
   date: dateString,
-  location: z.string().optional(),
+  location: text.optional(),
   /** "Speaker", "Presenter", "Organizer", "Winner", "Author"... */
-  role: z.string().optional(),
-  summary: z.string().optional(),
+  role: text.optional(),
+  summary: text.optional(),
 });
 
 export const profileSchema = z.object({
   name: z.string(),
   fullName: z.string(),
-  tagline: z.string(),
-  location: z.string(),
+  tagline: text,
+  location: text,
   email: z.string().optional(),
   avatar: z.string(),
   resume: z.string().optional(),
   url: z.string(),
-  description: z.string(),
-  bio: z.string(),
-  roles: z.array(z.object({ title: z.string(), org: z.string(), url: z.string().optional() })).default([]),
+  description: text,
+  bio: text,
+  roles: z.array(z.object({ title: text, org: text, url: z.string().optional() })).default([]),
   socials: z.array(link).default([]),
 });
 
-export const newsSchema = z.array(z.object({ date: dateString, text: z.string() }));
+export const newsSchema = z.array(z.object({ date: dateString, text }));
 
 const cvEntry = z.object({
-  title: z.string(),
-  org: z.string(),
+  title: text,
+  org: text,
   orgUrl: z.string().optional(),
-  location: z.string().optional(),
+  location: text.optional(),
   start: dateString,
   end: z.union([dateString, z.literal("present")]).optional(),
-  summary: z.string().optional(),
-  bullets: z.array(z.string()).default([]),
+  summary: text.optional(),
+  bullets: z.array(text).default([]),
   links: z.array(link).default([]),
 });
 
@@ -106,15 +122,15 @@ export const cvSchema = z.object({
   experience: z.array(cvEntry.extend({ children: z.array(cvEntry).default([]) })).default([]),
   education: z.array(cvEntry).default([]),
   activities: z.array(cvEntry).default([]),
-  awards: z.array(z.object({ title: z.string(), org: z.string().optional(), date: dateString })).default([]),
-  skills: z.array(z.object({ group: z.string(), items: z.array(z.string()) })).default([]),
-  languages: z.array(z.string()).default([]),
+  awards: z.array(z.object({ title: text, org: text.optional(), date: dateString })).default([]),
+  skills: z.array(z.object({ group: text, items: z.array(text) })).default([]),
+  languages: z.array(text).default([]),
 });
 
-export type Project = z.infer<typeof projectSchema>;
-export type Publication = z.infer<typeof publicationSchema>;
-export type Writing = z.infer<typeof writingSchema>;
-export type Talk = z.infer<typeof talkSchema>;
-export type Profile = z.infer<typeof profileSchema>;
-export type News = z.infer<typeof newsSchema>;
-export type CV = z.infer<typeof cvSchema>;
+export type Project = Resolve<z.infer<typeof projectSchema>>;
+export type Publication = Resolve<z.infer<typeof publicationSchema>>;
+export type Writing = Resolve<z.infer<typeof writingSchema>>;
+export type Talk = Resolve<z.infer<typeof talkSchema>>;
+export type Profile = Resolve<z.infer<typeof profileSchema>>;
+export type News = Resolve<z.infer<typeof newsSchema>>;
+export type CV = Resolve<z.infer<typeof cvSchema>>;
