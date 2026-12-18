@@ -1,12 +1,18 @@
 ---
 title: "PUGAN: A Controlled-Pair Protocol for AI-Generated Image Detection Under Format, Content, and Pretraining Confounds"
-venue: Manuscript
+venue:
+  en: "Manuscript"
+  pt: "Manuscrito"
 year: 2026
 type: manuscript
 status: in-preparation
-note: Targeting IEEE Access
+note:
+  en: "Targeting IEEE Access"
+  pt: "Submissão prevista: IEEE Access"
 tags: [AI-generated images, benchmarks, deep learning]
-summary: A controlled-pair protocol and dataset that removes resolution, compression and content confounds from AI-generated image detection benchmarks.
+summary:
+  en: "A controlled-pair protocol and dataset that removes resolution, compression and content confounds from AI-generated image detection benchmarks."
+  pt: "Um protocolo de pares controlados e um dataset que eliminam os confundidores de resolução, compressão e conteúdo dos benchmarks de detecção de imagens geradas por IA."
 ---
 
 - Introduced a controlled-pair protocol/dataset that removes resolution, compression and content confounds from AI-image detection benchmarks.

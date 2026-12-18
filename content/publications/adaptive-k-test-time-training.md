@@ -1,13 +1,19 @@
 ---
 title: "Adaptive-k for Test-Time Training"
-venue: Manuscript
+venue:
+  en: "Manuscript"
+  pt: "Manuscrito"
 year: 2026
 type: manuscript
 status: in-preparation
-note: Targeting ICML 2027
+note:
+  en: "Targeting ICML 2027"
+  pt: "Submissão prevista: ICML 2027"
 featured: true
 tags: [test-time training, deep learning]
-summary: Instead of a fixed neighborhood size for test-time training, each test point gets its own k, set by the model's own confidence.
+summary:
+  en: "Instead of a fixed neighborhood size for test-time training, each test point gets its own k, set by the model's own confidence."
+  pt: "Em vez de um tamanho de vizinhança fixo no test-time training, cada ponto de teste recebe o seu próprio k, definido pela confiança do próprio modelo."
 ---
 
 - Proposed **Adaptive-k**: each test point gets its own neighborhood size $k$, set by the model's own confidence.

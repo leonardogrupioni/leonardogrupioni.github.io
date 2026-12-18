@@ -1,11 +1,19 @@
 ---
-title: "Marketplace & inventory platform"
-summary: "Marketplace, inventory system, public storefront and Android app."
+title:
+  en: "Marketplace & inventory platform"
+  pt: "Plataforma de marketplace e inventário"
+summary:
+  en: "Marketplace, inventory system, public storefront and Android app."
+  pt: "Marketplace, sistema de inventário, vitrine pública e app Android."
 date: "2025-09"
 endDate: present
 context: Peacore
-role: "Product & delivery lead"
-highlight: "5,000 items"
+role:
+  en: "Product & delivery lead"
+  pt: "Líder de produto e entrega"
+highlight:
+  en: "5,000 items"
+  pt: "5.000 itens"
 stack: [FastAPI, React, PostgreSQL, React Native]
 tags: [web, mobile, social impact]
 featured: true

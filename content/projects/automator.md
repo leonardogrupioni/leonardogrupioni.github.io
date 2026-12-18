@@ -1,10 +1,14 @@
 ---
 title: Automator
-summary: A modular platform centralizing automations, bots and reports for 100+ back-office users at a bank.
+summary:
+  en: "A modular platform centralizing automations, bots and reports for 100+ back-office users at a bank."
+  pt: "Plataforma modular que centraliza automações, bots e relatórios para mais de 100 usuários do back-office de um banco."
 date: "2024-08"
 endDate: "2025-07"
 context: Banco Safra
-highlight: 200 hours/month saved
+highlight:
+  en: "200 hours/month saved"
+  pt: "200 horas/mês economizadas"
 stack: [Python, Flask, SQLAlchemy, SQL Server]
 tags: [automation, AI]
 ---

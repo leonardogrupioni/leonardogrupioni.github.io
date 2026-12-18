@@ -5,7 +5,11 @@ venueFull: Revista Eletrônica de Iniciação Científica em Computação (SBC)
 year: 2026
 type: journal
 status: published
-note: Senior thesis, B.S. in Computer Science (PUC-SP)
+note:
+  en: "Senior thesis, B.S. in Computer Science (PUC-SP)"
+  pt: "TCC, bacharelado em Ciência da Computação (PUC-SP)"
 tags: [deep learning, computer vision, Amazon, mining]
-summary: My undergraduate thesis on detecting mining areas in the Amazon from satellite imagery with computer vision and deep learning.
+summary:
+  en: "My undergraduate thesis on detecting mining areas in the Amazon from satellite imagery with computer vision and deep learning."
+  pt: "Meu TCC sobre a detecção de áreas de mineração na Amazônia em imagens de satélite com visão computacional e deep learning."
 ---

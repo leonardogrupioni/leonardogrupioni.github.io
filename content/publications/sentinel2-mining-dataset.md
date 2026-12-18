@@ -6,10 +6,14 @@ venueFull: Workshop de Computação Aplicada à Gestão do Meio Ambiente e Recur
 year: 2026
 type: workshop
 status: published
-award: Best Dataset Paper Award
+award:
+  en: "Best Dataset Paper Award"
+  pt: "Prêmio de Best Dataset Paper"
 featured: true
 tags: [remote sensing, dataset, Amazon, mining]
-summary: A 2,600-patch Sentinel-2 dataset for mining detection across the Brazilian Legal Amazon, labeled by mining proportion in 10% intervals instead of a binary label.
+summary:
+  en: "A 2,600-patch Sentinel-2 dataset for mining detection across the Brazilian Legal Amazon, labeled by mining proportion in 10% intervals instead of a binary label."
+  pt: "Um dataset de 2.600 recortes Sentinel-2 para detecção de mineração em toda a Amazônia Legal, rotulado pela proporção de mineração em intervalos de 10% em vez de um rótulo binário."
 ---
 
 We built a 2,600-patch Sentinel-2 dataset (2024) for mining detection across the Brazilian Legal Amazon, using Google Earth Engine and MapBiomas.

@@ -1,38 +1,62 @@
 # Personal info shown on the home page, header, footer and in SEO metadata.
+# Any text can be a plain string (same in both languages) or translated:
+#   tagline: { en: "...", pt: "..." }
 name: Leonardo Grupioni
 fullName: Leonardo Fajardo Grupioni
-tagline: Software engineer & deep learning researcher
-location: São Paulo, Brazil
+tagline:
+  en: Software engineer & deep learning researcher
+  pt: Engenheiro de software e pesquisador em deep learning
+location:
+  en: São Paulo, Brazil
+  pt: São Paulo, Brasil
 email: leofgrupioni@gmail.com
 avatar: /img/leonardo.jpg
 resume: /docs/Resume.pdf
 url: https://leogrupioni.com
-description: >-
-  Co-founder & CPO at Peacore and M.Sc. student at POLI-USP, researching deep learning
-  for environmental monitoring in the Amazon.
+description:
+  en: >-
+    Co-founder & CPO at Peacore and M.Sc. student at POLI-USP, researching deep learning
+    for environmental monitoring in the Amazon.
+  pt: >-
+    Cofundador e CPO da Peacore e mestrando na POLI-USP, pesquisando deep learning
+    para monitoramento ambiental na Amazônia.
 
-# Shown under the name on the home page.
+# Shown under the name on the home page: "<title> at <org>" ("<title> na <org>" in Portuguese).
 roles:
-  - title: Co-founder & CPO
+  - title: { en: Co-founder & CPO, pt: Cofundador e CPO }
     org: Peacore
     url: https://peacore.com.br
-  - title: M.Sc. student
+  - title: { en: M.Sc. student, pt: Mestrando }
     org: POLI-USP
     url: https://www.poli.usp.br
 
 # Markdown. Blank lines start new paragraphs.
-bio: |
-  I build software and study deep learning. At [Peacore](https://peacore.com.br), the software house I
-  co-founded with two partners, I lead product and work as a full-stack engineer, shipping web platforms
-  and AI systems for startups, NGOs and enterprises.
+bio:
+  en: |
+    I build software and study deep learning. At [Peacore](https://peacore.com.br), the software house I
+    co-founded with two partners, I lead product and work as a full-stack engineer, shipping web platforms
+    and AI systems for startups, NGOs and enterprises.
 
-  I'm also an M.Sc. student in Computer Engineering at the Polytechnic School of the University of
-  São Paulo (POLI-USP). My research applies deep learning to environmental monitoring, mostly detecting
-  mining and other environmental impacts in the Brazilian Amazon from satellite imagery. I also work on
-  core deep learning questions such as test-time training, robustness and AI-generated image detection.
+    I'm also an M.Sc. student in Computer Engineering at the Polytechnic School of the University of
+    São Paulo (POLI-USP). My research applies deep learning to environmental monitoring, mostly detecting
+    mining and other environmental impacts in the Brazilian Amazon from satellite imagery. I also work on
+    core deep learning questions such as test-time training, robustness and AI-generated image detection.
 
-  Before that I earned a B.S. in Computer Science from PUC-SP, where I co-founded the competitive
-  programming team and the PUC Tech student league.
+    Before that I earned a B.S. in Computer Science from PUC-SP, where I co-founded the competitive
+    programming team and the PUC Tech student league.
+  pt: |
+    Construo software e estudo deep learning. Na [Peacore](https://peacore.com.br), a software house que
+    fundei com dois sócios, lidero a área de produto e atuo como engenheiro full-stack, entregando
+    plataformas web e sistemas de IA para startups, ONGs e empresas.
+
+    Também sou mestrando em Engenharia de Computação na Escola Politécnica da Universidade de São Paulo
+    (POLI-USP). Minha pesquisa aplica deep learning ao monitoramento ambiental, principalmente à detecção
+    de mineração e de outros impactos ambientais na Amazônia brasileira a partir de imagens de satélite.
+    Também trabalho com questões centrais de deep learning, como test-time training, robustez e detecção
+    de imagens geradas por IA.
+
+    Antes disso, me formei em Ciência da Computação na PUC-SP, onde cofundei a equipe de programação
+    competitiva e a liga estudantil PUC Tech.
 
 # Any label works. Empty or missing entries are simply not shown.
 socials:
@@ -40,7 +64,7 @@ socials:
     url: https://github.com/leonardogrupioni
   - label: LinkedIn
     url: https://www.linkedin.com/in/leonardo-grupioni
-  - label: Email
+  - label: { en: Email, pt: E-mail }
     url: mailto:leofgrupioni@gmail.com
   # - label: Google Scholar
   #   url: https://scholar.google.com/citations?user=...

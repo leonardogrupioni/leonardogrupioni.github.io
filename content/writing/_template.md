@@ -1,6 +1,8 @@
 ---
 # Copy this file to `my-post.md`. The file name becomes the URL: /writing/my-post/
 # Files starting with "_" are ignored. `draft: true` posts only show in `npm run dev`.
+# A post written in one language shows on both sites; set `lang` to that language.
+# To translate it, put the other version in `my-post.pt.md` (its frontmatter can override title/summary).
 title: Post title
 date: "2027-01-10"
 summary: One or two sentences shown in the list.

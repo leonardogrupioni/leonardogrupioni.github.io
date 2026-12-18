@@ -5,9 +5,13 @@ venueFull: Brazilian e-Science Workshop (BreSci), SBBD 2026
 year: 2026
 type: workshop
 status: published
-note: Co-author
+note:
+  en: "Co-author"
+  pt: "Coautor"
 tags: [intrusion detection, explainability, IIoT]
-summary: An explainable intrusion-detection pipeline for IIoT/WSN combining simulation, cross-topological validation and robustness analysis.
+summary:
+  en: "An explainable intrusion-detection pipeline for IIoT/WSN combining simulation, cross-topological validation and robustness analysis."
+  pt: "Um pipeline explicável de detecção de intrusões para IIoT/WSN que combina simulação, validação entre topologias e análise de robustez."
 ---
 
 - Built an explainable intrusion-detection pipeline for IIoT/WSN combining simulation (OMNeT++/INET), cross-topological validation and robustness/explainability analysis.

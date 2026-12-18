@@ -1,0 +1,2 @@
+- Construímos um pipeline explicável de detecção de intrusões para IIoT/WSN que combina simulação (OMNeT++/INET), validação entre topologias e análise de robustez e explicabilidade.
+- O melhor modelo atingiu acurácia de 0,9999 entre topologias e robustez de 0,9822 com 20% de ruído, generalizando para um dataset externo com recall de 0,9926.

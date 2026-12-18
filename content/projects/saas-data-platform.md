@@ -1,11 +1,17 @@
 ---
-title: "SaaS engineering & data platform"
-summary: "Forward deployed tech lead for a SaaS platform, plus a data platform built from scratch with natural-language querying in Portuguese."
+title:
+  en: "SaaS engineering & data platform"
+  pt: "Engenharia de SaaS e plataforma de dados"
+summary:
+  en: "Forward deployed tech lead for a SaaS platform, plus a data platform built from scratch with natural-language querying in Portuguese."
+  pt: "Tech lead alocado em uma plataforma SaaS, mais uma plataforma de dados construída do zero com consultas em linguagem natural em português."
 date: "2026-06"
 endDate: present
 context: Peacore
 role: Forward Deployed Engineer & Tech Lead
-highlight: "45,000+ users"
+highlight:
+  en: "45,000+ users"
+  pt: "45.000+ usuários"
 stack: [NestJS, Next.js, PostgreSQL, AWS, Terraform, Athena, QuickSight]
 tags: [web, data, cloud]
 featured: true

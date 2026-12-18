@@ -1,7 +1,7 @@
 ---
-title: GWM Hackathon
+title: { en: GWM Hackathon, pt: Hackathon GWM }
 event: Campus Party Brasil
 date: "2024"
-location: São Paulo, Brazil
-role: Winner
+location: { en: "São Paulo, Brazil", pt: "São Paulo, Brasil" }
+role: { en: Winner, pt: Vencedor }
 ---

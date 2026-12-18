@@ -1,6 +1,8 @@
 ---
 # Copy this file to `my-paper-slug.md`. The file name becomes the URL: /research/my-paper-slug/
 # Files starting with "_" are ignored.
+# Text fields can be a plain string (same in both languages) or translated: { en: "...", pt: "..." }.
+# The Portuguese body goes in `my-paper-slug.pt.md` next to this file. Paper titles usually stay as published.
 title: Paper title
 authors: ["Leonardo F. Grupioni", "Co-author Name"]  # your name is highlighted automatically
 venue: CONF 2027                     # short label shown in lists
@@ -10,10 +12,12 @@ date: "2027-06"                      # optional, for ordering within a year
 type: conference                     # conference | workshop | journal | thesis | preprint | manuscript
 status: published                    # published | accepted | under-review | in-preparation
 award: Best Paper Award              # optional
-note: Co-author                      # optional small note
+note: { en: Co-author, pt: Coautor }  # optional small note
 featured: true                       # show on the home page
 tags: [deep learning]
-summary: One or two sentences shown in the list.
+summary:
+  en: One or two sentences shown in the list.
+  pt: Uma ou duas frases mostradas na lista.
 links:
   - { label: PDF, url: /docs/papers/my-paper.pdf }  # put PDFs in public/docs/papers/
   - { label: Code, url: "https://github.com/..." }

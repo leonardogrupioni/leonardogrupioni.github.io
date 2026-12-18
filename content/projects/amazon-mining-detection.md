@@ -1,17 +1,25 @@
 ---
-title: Mining detection in the Amazon
-summary: Deep learning on Sentinel-2 imagery to detect mining in the Brazilian Legal Amazon, from dataset to model to robustness analysis.
+title:
+  en: "Mining detection in the Amazon"
+  pt: "Detecção de mineração na Amazônia"
+summary:
+  en: "Deep learning on Sentinel-2 imagery to detect mining in the Brazilian Legal Amazon, from dataset to model to robustness analysis."
+  pt: "Deep learning em imagens Sentinel-2 para detectar mineração na Amazônia Legal, do dataset ao modelo e à análise de robustez."
 date: "2024"
 endDate: present
 context: PUC-SP → POLI-USP
-role: Researcher
-highlight: Best Dataset Paper Award
+role:
+  en: "Researcher"
+  pt: "Pesquisador"
+highlight:
+  en: "Best Dataset Paper Award"
+  pt: "Prêmio de Best Dataset Paper"
 stack: [PyTorch, Google Earth Engine, Sentinel-2, MapBiomas]
 tags: [deep learning, remote sensing, Amazon]
 featured: true
 links:
-  - { label: Dataset paper, url: /research/sentinel2-mining-dataset/ }
-  - { label: Adversarial analysis, url: /research/adversarial-attacks-mining-detection/ }
+  - { label: { en: Dataset paper, pt: Artigo do dataset }, url: /research/sentinel2-mining-dataset/ }
+  - { label: { en: Adversarial analysis, pt: Análise adversarial }, url: /research/adversarial-attacks-mining-detection/ }
 ---
 
 A research line that started with my undergraduate thesis at PUC-SP and continues in my M.Sc. at POLI-USP.

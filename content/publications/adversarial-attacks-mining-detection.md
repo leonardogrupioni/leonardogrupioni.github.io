@@ -7,7 +7,9 @@ type: workshop
 status: published
 featured: true
 tags: [adversarial ML, robustness, remote sensing, Amazon]
-summary: Adversarial and noise perturbations reveal that a strong mining detector relies on high-frequency texture and is asymmetrically fragile.
+summary:
+  en: "Adversarial and noise perturbations reveal that a strong mining detector relies on high-frequency texture and is asymmetrically fragile."
+  pt: "Perturbações adversariais e de ruído revelam que um detector de mineração de alto desempenho depende de textura de alta frequência e é frágil de forma assimétrica."
 ---
 
 - Trained a CNN for Amazon mining detection reaching **F1 = 0.9247** and **AUC = 0.9930**.

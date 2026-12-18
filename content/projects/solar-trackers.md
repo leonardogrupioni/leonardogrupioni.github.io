@@ -1,11 +1,19 @@
 ---
-title: Autonomous solar trackers
-summary: ESP32-based solar trackers that follow the sun to maximize energy harvesting.
+title:
+  en: "Autonomous solar trackers"
+  pt: "Rastreadores solares autônomos"
+summary:
+  en: "ESP32-based solar trackers that follow the sun to maximize energy harvesting."
+  pt: "Rastreadores solares baseados em ESP32 que acompanham o sol para maximizar a captação de energia."
 date: "2023-08"
 endDate: "2024-08"
 context: PUC-SP · PIBIC-CEPE
-role: Undergraduate researcher
-highlight: Best Research Project, 33rd PUC-SP Congress
+role:
+  en: "Undergraduate researcher"
+  pt: "Pesquisador de iniciação científica"
+highlight:
+  en: "Best Research Project, 33rd PUC-SP Congress"
+  pt: "Melhor projeto de pesquisa, 33º Congresso da PUC-SP"
 stack: [ESP32, C++, IoT]
 tags: [hardware, IoT, energy]
 featured: true

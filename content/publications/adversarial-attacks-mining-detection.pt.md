@@ -1,0 +1,3 @@
+- Treinei uma CNN para detecção de mineração na Amazônia que atinge **F1 = 0,9247** e **AUC = 0,9930**.
+- Mostrei que o modelo depende de textura de alta frequência: ruído aleatório classificou até 45% da floresta como mineração, contra apenas 0,5% com ruído passa-baixa no mesmo orçamento.
+- Encontrei uma fragilidade assimétrica: um único passo de FGSM ($\epsilon = 4/255$) transformou todos os recortes de floresta em "mineração", enquanto escapou de apenas 5% dos casos reais de mineração.
