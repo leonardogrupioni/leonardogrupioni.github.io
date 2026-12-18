@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "og": "sh scripts/og.sh"
   },
   "engines": {
     "node": ">=20.9.0"
@@ -40,5 +41,9 @@
     "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "katex": "$katex",
+    "postcss-selector-parser": "^6.1.6"
   }
 }
