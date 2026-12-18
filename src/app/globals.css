@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* One accent, a nod to the forest. Change these two to rebrand the site. */
+  --color-accent: oklch(0.56 0.12 160);
+  --color-accent-soft: oklch(0.56 0.12 160 / 0.1);
+}
+
+@layer base {
+  :root {
+    --bg: oklch(0.99 0.002 100);
+    --fg: oklch(0.2 0.005 260);
+    --muted: oklch(0.52 0.01 260);
+    --faint: oklch(0.68 0.008 260);
+    --line: oklch(0.91 0.004 260);
+    --surface: oklch(0.97 0.003 100);
+    color-scheme: light;
+  }
+  .dark {
+    --bg: oklch(0.16 0.004 260);
+    --fg: oklch(0.93 0.004 260);
+    --muted: oklch(0.68 0.008 260);
+    --faint: oklch(0.52 0.008 260);
+    --line: oklch(0.26 0.006 260);
+    --surface: oklch(0.2 0.005 260);
+    --color-accent: oklch(0.76 0.12 160);
+    --color-accent-soft: oklch(0.76 0.12 160 / 0.12);
+    color-scheme: dark;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--fg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@utility text-muted {
+  color: var(--muted);
+}
+@utility text-faint {
+  color: var(--faint);
+}
+@utility border-line {
+  border-color: var(--line);
+}
+@utility bg-surface {
+  background-color: var(--surface);
+}
+
+/* Underlined links that light up in the accent color. */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms, color 150ms;
+  &:hover {
+    text-decoration-color: var(--color-accent);
+    color: var(--fg);
+  }
+}
+
+/* Links inside rendered Markdown snippets (bio, news) */
+.rich a {
+  text-decoration-line: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms;
+}
+.rich a:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+/* Markdown content */
+.prose {
+  --tw-prose-body: var(--fg);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-links: var(--fg);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-bullets: var(--faint);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--muted);
+  --tw-prose-quote-borders: var(--line);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--fg);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+}
+.prose a {
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  font-weight: 400;
+}
+.prose a:hover {
+  text-decoration-color: var(--color-accent);
+}
+.prose :where(code):not(:where(pre *))::before,
+.prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+.prose :where(code):not(:where(pre *)) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-weight: 400;
+}
+.prose pre {
+  background: var(--surface) !important;
+  border: 1px solid var(--line);
+}
+
+/* Code highlighting (rehype-pretty-code, light/dark) */
+[data-rehype-pretty-code-figure] code[data-theme] span {
+  color: var(--shiki-light);
+}
+.dark [data-rehype-pretty-code-figure] code[data-theme] span {
+  color: var(--shiki-dark);
+}
+
+/* Entrance animation, staggered with style={{ "--i": n }} */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.rise {
+  animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
