@@ -18,7 +18,7 @@ All content lives in `content/`. You never need to touch `src/` to add or change
 
 | What | Where | URL |
 | --- | --- | --- |
-| Name, bio, roles, socials, research interests | `content/profile.yaml` | home |
+| Name, bio, roles, socials | `content/profile.yaml` | home |
 | News on the home page | `content/news.yaml` | home |
 | Experience, education, awards, skills | `content/cv.yaml` | `/cv/` |
 | Papers (academic) | `content/publications/*.md` | `/research/` |
@@ -36,6 +36,24 @@ To add something, copy the `_template.md` in that folder, rename it (the file na
 - **Dates**: `"2026"`, `"2026-07"` or `"2026-07-15"`.
 - Markdown supports GFM tables, code highlighting and math (`$x^2$`, `$$...$$`).
 - Empty sections hide themselves from the navigation.
+
+## English and Portuguese
+
+The site is in English at `/` and in Portuguese at `/pt/` (`/research/` and `/pt/research/`, and so on). The `PT`/`EN` button in the header switches to the same page in the other language.
+
+- **Short text** (titles, summaries, roles, CV lines...): write a plain string when it reads the same in both languages, or translate it in place:
+
+  ```yaml
+  title: { en: Autonomous solar trackers, pt: Rastreadores solares autônomos }
+  summary:
+    en: One sentence in English.
+    pt: Uma frase em português.
+  ```
+
+- **Page body**: put the Portuguese body in a file next to the English one with `.pt.md`, e.g. `content/projects/solar-trackers.pt.md`. It needs no frontmatter (any fields it has override the English ones). Without it, the Portuguese page shows the English body.
+- **Internal links** are written once, in English form (`/research/my-paper/`), in frontmatter `links` and in Markdown. On the Portuguese site they point to `/pt/...` automatically. Files (`/docs/...`, `/img/...`) are not changed.
+- **Interface text** (menu, headings, dates, "View all"...) lives in `src/lib/i18n.ts`.
+- Paper titles usually stay in the language they were published in.
 
 The build validates every file. A typo in a field fails `npm run build` with the file name and field.
 

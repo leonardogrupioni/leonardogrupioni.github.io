@@ -15,10 +15,11 @@ Leonardo Grupioni's personal portfolio site (`leogrupioni.com`). Next.js App Rou
 ## Architecture
 
 - `content/`: the only place content changes. Collections (`projects/`, `publications/`, `writing/`, `talks/`) are `*.md` with frontmatter; `profile.yaml`, `news.yaml`, `cv.yaml` hold structured data. Files starting with `_` are templates and are ignored.
-- `src/lib/schemas.ts`: zod schema for every collection and data file. Adding a frontmatter field means adding it here.
-- `src/lib/content.ts`: loaders (`getProjects()`, etc.), sorted newest first, drafts dropped in production. `staticParams()` emits a placeholder slug when a collection has no detail pages, because static export rejects an empty `generateStaticParams`.
+- `src/lib/schemas.ts`: zod schema for every collection and data file. Adding a frontmatter field means adding it here; displayed text uses the `text` type, which accepts a string or `{ en, pt }`.
+- `src/lib/content.ts`: loaders (`getProjects(locale)`, etc.), sorted newest first, drafts dropped in production. They resolve every `{ en, pt }` value to one language and use `<slug>.pt.md` as the Portuguese body when it exists. `staticParams()` emits a placeholder slug when a collection has no detail pages, because static export rejects an empty `generateStaticParams`.
+- `src/lib/i18n.ts`: locales, UI strings for both languages, and `localize()` (English path to Portuguese path).
 - `src/lib/markdown.ts`: unified pipeline (GFM, KaTeX math, rehype-pretty-code with light/dark themes).
-- `src/app/`: routes. Detail pages exist only for entries with a non-empty Markdown body.
+- `src/app/`: routes, two trees with one root layout each so `<html lang>` is right. `(en)/` serves English at `/` and `(pt)/pt/` serves Portuguese at `/pt/`. Route files are thin wrappers that pass a locale to the page components in `src/views/`; a new page needs a wrapper in both trees. `global-not-found.tsx` is the bilingual 404 (needs `experimental.globalNotFound`). Detail pages exist only for entries with a non-empty Markdown body.
 - `src/components/`: `ui.tsx` (primitives), `items.tsx` (list items/cards), header and theme toggle.
 - Styling: CSS variables in `src/app/globals.css` (`--bg`, `--fg`, `--muted`, `--faint`, `--line`, `--surface`, `--color-accent`), dark mode via `next-themes` class strategy.
 
@@ -37,7 +38,7 @@ Leonardo Grupioni's personal portfolio site (`leogrupioni.com`). Next.js App Rou
 
 ## SEO and security
 
-- `src/lib/seo.ts` `pageMetadata()` sets title, description, canonical URL and Open Graph/Twitter cards; every page uses it. Person/WebSite JSON-LD on the home page, ScholarlyArticle plus Google Scholar `citation_*` tags on paper pages, BlogPosting on posts.
+- `src/lib/seo.ts` `pageMetadata()` sets title, description, canonical URL, hreflang alternates and Open Graph/Twitter cards; every page uses it. The sitemap lists both languages with alternates. Scholar `citation_*` tags are only on the English paper pages, so papers aren't indexed twice. Person/WebSite JSON-LD on the home page, ScholarlyArticle plus Google Scholar `citation_*` tags on paper pages, BlogPosting on posts.
 - GitHub Pages can't send headers, so the root layout sets a Content-Security-Policy `<meta>` (production only). Adding a third-party script, font, image host or embed means updating that policy.
 - Text colors are tuned for WCAG AA contrast (4.5:1) on both themes; check contrast when changing `--muted`, `--faint` or `--color-accent`.
 
