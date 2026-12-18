@@ -16,3 +16,11 @@ export function formatRange(start: string, end?: string) {
 }
 
 export const isExternal = (url: string) => /^https?:\/\//.test(url) || url.startsWith("mailto:");
+
+/** Years only: "2025", "2023–2024", "2024–now" */
+export function formatYears(start: string, end?: string) {
+  const s = start.slice(0, 4);
+  if (!end) return s;
+  const e = end === "present" ? "now" : end.slice(0, 4);
+  return s === e ? s : `${s}–${e}`;
+}

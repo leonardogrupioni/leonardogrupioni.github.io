@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, LinkPills, PageHeader, Section, SmartLink } from "@/components/ui";
+import { Links, PageHeader, Section, SmartLink } from "@/components/ui";
 import { getCV, getProfile } from "@/lib/content";
 import { formatDate, formatRange } from "@/lib/format";
 import type { CV } from "@/lib/schemas";
@@ -13,7 +13,7 @@ function Entry({ item, nested = false }: { item: Item; nested?: boolean }) {
     <div className={nested ? "border-l border-line pl-4" : ""}>
       <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
         <h3 className="font-medium">{item.title}</h3>
-        <span className="shrink-0 font-mono text-xs text-faint tabular-nums">{formatRange(item.start, item.end)}</span>
+        <span className="shrink-0 text-sm text-faint tabular-nums">{formatRange(item.start, item.end)}</span>
       </div>
       <p className="text-sm text-muted">
         {item.orgUrl ? (
@@ -35,7 +35,7 @@ function Entry({ item, nested = false }: { item: Item; nested?: boolean }) {
           ))}
         </ul>
       )}
-      <LinkPills links={item.links} />
+      <Links links={item.links} />
     </div>
   );
 }
@@ -51,12 +51,11 @@ export default function CVPage() {
           {profile.fullName} · {profile.location}
         </p>
         {profile.resume && (
-          <SmartLink
-            href={profile.resume}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 text-sm text-[var(--fg)] transition-colors hover:bg-surface"
-          >
-            Download PDF <ArrowUpRight />
-          </SmartLink>
+          <p className="mt-2">
+            <SmartLink href={profile.resume} className="link text-[var(--fg)]">
+              Download PDF
+            </SmartLink>
+          </p>
         )}
       </PageHeader>
 
@@ -90,7 +89,7 @@ export default function CVPage() {
                   {a.title}
                   {a.org && <span className="text-muted"> · {a.org}</span>}
                 </span>
-                <span className="shrink-0 font-mono text-xs text-faint">{formatDate(a.date)}</span>
+                <span className="shrink-0 text-sm text-faint tabular-nums">{formatDate(a.date)}</span>
               </li>
             ))}
           </ul>

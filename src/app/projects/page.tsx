@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ProjectGrid } from "@/components/items";
+import { ProjectList } from "@/components/items";
 import { Empty, PageHeader, SmartLink } from "@/components/ui";
 import { getProjects } from "@/lib/content";
 
@@ -23,7 +23,7 @@ export default function ProjectsPage() {
         <Empty>No projects yet.</Empty>
       ) : (
         <div className="rise" style={{ "--i": 1 } as React.CSSProperties}>
-          <ProjectGrid projects={projects} />
+          <ProjectList projects={projects} />
         </div>
       )}
     </>

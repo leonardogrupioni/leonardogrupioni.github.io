@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BackLink, Badge, LinkPills, Prose } from "@/components/ui";
+import { BackLink, Links, Prose } from "@/components/ui";
 import { getPublications, staticParams } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown";
 
@@ -26,17 +26,13 @@ export default async function PublicationPage({ params }: Props) {
       <BackLink href="/research/" label="Research" />
       <h1 className="text-2xl leading-tight font-semibold tracking-tight text-balance">{pub.title}</h1>
       {pub.authors.length > 0 && <p className="mt-3 text-muted">{pub.authors.join(", ")}</p>}
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-muted italic">{pub.venueFull ?? pub.venue}</span>
-        {pub.note && <span className="text-faint">· {pub.note}</span>}
-      </div>
-      {(pub.award || pub.status !== "published") && (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {pub.award && <Badge>★ {pub.award}</Badge>}
-          {pub.status !== "published" && <Badge tone="neutral">{pub.status.replace("-", " ")}</Badge>}
-        </div>
-      )}
-      <LinkPills links={pub.links} />
+      <p className="mt-3 text-sm text-muted">
+        <span className="italic">{pub.venueFull ?? pub.venue}</span>
+        {pub.status !== "published" && `, ${pub.status.replace("-", " ")}`}
+        {pub.note && <span className="text-faint"> · {pub.note}</span>}
+      </p>
+      {pub.award && <p className="mt-1 text-sm text-accent">{pub.award}</p>}
+      <Links links={pub.links} className="mt-4" />
 
       <div className="mt-10">
         <Prose html={html} />
@@ -44,7 +40,7 @@ export default async function PublicationPage({ params }: Props) {
 
       {pub.bibtex && (
         <section className="mt-12">
-          <h2 className="mb-3 font-mono text-xs tracking-wider text-faint uppercase">Cite</h2>
+          <h2 className="mb-3 font-medium">Cite</h2>
           <pre className="overflow-x-auto rounded-lg border border-line bg-surface p-4 font-mono text-xs leading-relaxed">
             {pub.bibtex.trim()}
           </pre>

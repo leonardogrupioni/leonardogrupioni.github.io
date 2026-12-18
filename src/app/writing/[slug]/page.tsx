@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BackLink, Prose, Tag } from "@/components/ui";
+import { BackLink, Prose } from "@/components/ui";
 import { getWriting, staticParams } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { renderMarkdown } from "@/lib/markdown";
@@ -29,17 +29,12 @@ export default async function PostPage({ params }: Props) {
       <BackLink href="/writing/" label="Writing" />
       <header className="mb-10">
         <h1 className="text-3xl leading-tight font-semibold tracking-tight text-balance">{post.title}</h1>
-        <p className="mt-3 font-mono text-xs text-faint">
+        <p className="mt-3 text-sm text-faint">
           {formatDate(post.date)}
           {post.tags.length > 0 && <> · {post.tags.join(", ")}</>}
         </p>
       </header>
       <Prose html={html} />
-      {post.tags.length > 0 && (
-        <footer className="mt-12 border-t border-line pt-6">
-          <Tag>Filed under {post.tags.join(", ")}</Tag>
-        </footer>
-      )}
     </article>
   );
 }

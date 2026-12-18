@@ -34,13 +34,6 @@ bio: |
   Before that I earned a B.S. in Computer Science from PUC-SP, where I co-founded the competitive
   programming team and the PUC Tech student league.
 
-interests:
-  - Deep learning for remote sensing
-  - Environmental monitoring in the Amazon
-  - Robustness & adversarial ML
-  - Test-time training
-  - AI-generated image detection
-
 # Any label works. Empty or missing entries are simply not shown.
 socials:
   - label: GitHub

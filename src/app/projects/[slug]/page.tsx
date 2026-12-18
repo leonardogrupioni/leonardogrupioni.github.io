@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { BackLink, Badge, LinkPills, Prose } from "@/components/ui";
+import { BackLink, Links, Prose } from "@/components/ui";
 import { getProjects, staticParams } from "@/lib/content";
 import { formatRange } from "@/lib/format";
 import { renderMarkdown } from "@/lib/markdown";
@@ -28,6 +28,7 @@ export default async function ProjectPage({ params }: Props) {
     ["Context", project.context],
     ["Role", project.role],
     ["Stack", project.stack.join(", ")],
+    ["Result", project.highlight],
   ].filter(([, v]) => v);
 
   return (
@@ -35,21 +36,16 @@ export default async function ProjectPage({ params }: Props) {
       <BackLink href="/projects/" label="Projects" />
       <h1 className="text-2xl font-semibold tracking-tight">{project.title}</h1>
       <p className="mt-2 text-muted">{project.summary}</p>
-      {project.highlight && (
-        <div className="mt-3">
-          <Badge>{project.highlight}</Badge>
-        </div>
-      )}
 
-      <dl className="mt-8 grid grid-cols-[5rem_1fr] gap-x-4 gap-y-2 border-y border-line py-4 text-sm">
+      <dl className="mt-8 grid grid-cols-[5rem_1fr] gap-x-4 gap-y-1.5 text-sm">
         {facts.map(([k, v]) => (
           <div key={k} className="contents">
-            <dt className="font-mono text-xs leading-5 text-faint">{k}</dt>
-            <dd className="leading-5">{v}</dd>
+            <dt className="leading-6 text-faint">{k}</dt>
+            <dd className="leading-6">{v}</dd>
           </div>
         ))}
       </dl>
-      <LinkPills links={project.links} />
+      <Links links={project.links} className="mt-4" />
 
       {project.image && (
         <Image

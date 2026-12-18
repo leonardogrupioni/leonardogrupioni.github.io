@@ -85,7 +85,6 @@ export const profileSchema = z.object({
   description: z.string(),
   bio: z.string(),
   roles: z.array(z.object({ title: z.string(), org: z.string(), url: z.string().optional() })).default([]),
-  interests: z.array(z.string()).default([]),
   socials: z.array(link).default([]),
 });
 

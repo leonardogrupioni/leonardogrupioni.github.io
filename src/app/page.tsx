@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { ProjectGrid, PublicationItem, Row, WritingItem } from "@/components/items";
-import { ArrowUpRight, Html, Section, SmartLink } from "@/components/ui";
+import { ProjectList, PublicationItem, Row, WritingItem } from "@/components/items";
+import { Html, Section, SmartLink } from "@/components/ui";
 import { getNews, getProfile, getProjects, getPublications, getWriting } from "@/lib/content";
-import { formatDate, isExternal } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 import { renderInline, renderMarkdown } from "@/lib/markdown";
 
 const NEWS_ON_HOME = 6;
@@ -19,15 +19,23 @@ export default async function Home() {
 
   const links = [...profile.socials, ...(profile.resume ? [{ label: "Resume", url: profile.resume }] : [])];
 
-  let i = 0;
+  let i = 1;
   return (
     <>
-      <section className="rise flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:justify-between">
-        <div className="max-w-md">
+      <section className="rise flex flex-col gap-6 sm:flex-row sm:items-end sm:gap-8">
+        <Image
+          src={profile.avatar}
+          alt={profile.name}
+          width={352}
+          height={352}
+          priority
+          className="size-32 shrink-0 rounded-2xl object-cover sm:size-44"
+        />
+        <div className="pb-1">
           <h1 className="text-3xl font-semibold tracking-tight">{profile.name}</h1>
-          <p className="mt-2 text-muted">
-            {profile.roles.map((r, idx) => (
-              <span key={r.org}>
+          <ul className="mt-2 space-y-0.5 text-muted">
+            {profile.roles.map((r) => (
+              <li key={r.org}>
                 {r.title} at{" "}
                 {r.url ? (
                   <SmartLink href={r.url} className="link text-[var(--fg)]">
@@ -36,54 +44,31 @@ export default async function Home() {
                 ) : (
                   r.org
                 )}
-                {idx < profile.roles.length - 1 && <span className="text-faint"> · </span>}
-              </span>
+              </li>
             ))}
-          </p>
+            <li className="text-faint">{profile.location}</li>
+          </ul>
         </div>
-        <Image
-          src={profile.avatar}
-          alt={profile.name}
-          width={112}
-          height={112}
-          priority
-          className="size-20 shrink-0 rounded-full object-cover ring-1 ring-[var(--line)] sm:size-28"
-        />
       </section>
 
       <div className="rise" style={{ "--i": 1 } as React.CSSProperties}>
-        <Html html={bio} className="rich mt-8 space-y-4 leading-relaxed text-[var(--fg)]/90" />
+        <Html html={bio} className="rich mt-10 space-y-4 leading-relaxed" />
 
-        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
           {links.map((l) => (
-            <li key={l.url}>
-              <SmartLink href={l.url} className="inline-flex items-center gap-1 text-muted transition-colors hover:text-[var(--fg)]">
-                {l.label}
-                {(isExternal(l.url) && !l.url.startsWith("mailto:")) || l.url.endsWith(".pdf") ? (
-                  <ArrowUpRight className="size-2.5" />
-                ) : null}
-              </SmartLink>
-            </li>
+            <SmartLink key={l.url} href={l.url} className="link">
+              {l.label}
+            </SmartLink>
           ))}
-        </ul>
-
-        {profile.interests.length > 0 && (
-          <ul className="mt-6 flex flex-wrap gap-1.5">
-            {profile.interests.map((t) => (
-              <li key={t} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted">
-                {t}
-              </li>
-            ))}
-          </ul>
-        )}
+        </p>
       </div>
 
       {news.length > 0 && (
-        <Section title="News" i={++i + 1}>
-          <ul className="-my-2.5">
+        <Section title="News" i={++i}>
+          <ul className="-my-2">
             {news.map((n, idx) => (
               <Row key={idx} date={formatDate(n.date, { short: true })}>
-                <span className="rich text-[15px] [&_strong]:font-medium" dangerouslySetInnerHTML={{ __html: newsHtml[idx] }} />
+                <span className="rich [&_strong]:font-medium" dangerouslySetInnerHTML={{ __html: newsHtml[idx] }} />
               </Row>
             ))}
           </ul>
@@ -91,8 +76,8 @@ export default async function Home() {
       )}
 
       {pubs.length > 0 && (
-        <Section title="Selected research" href="/research/" linkLabel="All publications" i={++i + 1}>
-          <div className="space-y-6">
+        <Section title="Selected research" href="/research/" linkLabel="All publications" i={++i}>
+          <div className="space-y-7">
             {pubs.map((p) => (
               <PublicationItem key={p.slug} pub={p} />
             ))}
@@ -101,14 +86,14 @@ export default async function Home() {
       )}
 
       {projects.length > 0 && (
-        <Section title="Selected projects" href="/projects/" linkLabel="All projects" i={++i + 1}>
-          <ProjectGrid projects={projects} />
+        <Section title="Selected projects" href="/projects/" linkLabel="All projects" i={++i}>
+          <ProjectList projects={projects} />
         </Section>
       )}
 
       {writing.length > 0 && (
-        <Section title="Writing" href="/writing/" i={++i + 1}>
-          <ul className="-my-2.5">
+        <Section title="Writing" href="/writing/" i={++i}>
+          <ul className="-my-2">
             {writing.map((w) => (
               <WritingItem key={w.slug} post={w} />
             ))}
