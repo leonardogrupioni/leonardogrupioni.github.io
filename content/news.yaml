@@ -1,0 +1,18 @@
+# Short updates for the home page, newest first (sorting is automatic).
+# Dates: "YYYY", "YYYY-MM" or "YYYY-MM-DD". Text accepts inline Markdown: **bold**, [links](/research/).
+- date: "2026"
+  text: "Our Sentinel-2 mining dataset received the **Best Dataset Paper Award** at [WCAMA @ CSBC 2026](/research/sentinel2-mining-dataset/)."
+- date: "2026"
+  text: "Presented adversarial attacks as a diagnostic tool for mining detection at [WCIA @ SBSeg 2026](/research/adversarial-attacks-mining-detection/)."
+- date: "2026"
+  text: "My senior thesis on mining detection in the Amazon was [published in REIC-SBC](/research/mining-detection-thesis/)."
+- date: "2026"
+  text: "Started my M.Sc. in Computer Engineering at **POLI-USP**."
+- date: "2025-08"
+  text: "Co-founded [Peacore](https://peacore.com.br), a software house, with two partners."
+- date: "2025"
+  text: "Graduated in Computer Science from **PUC-SP**."
+- date: "2024"
+  text: "Won the **Best Undergraduate Research Project** at the 33rd PUC-SP Research Congress for [autonomous solar trackers](/projects/solar-trackers/)."
+- date: "2024"
+  text: "Won the **GWM Hackathon** at Campus Party."

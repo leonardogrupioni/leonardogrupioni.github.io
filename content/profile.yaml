@@ -1,0 +1,57 @@
+# Personal info shown on the home page, header, footer and in SEO metadata.
+name: Leonardo Grupioni
+fullName: Leonardo Fajardo Grupioni
+tagline: Software engineer & deep learning researcher
+location: São Paulo, Brazil
+email: leofgrupioni@gmail.com
+avatar: /img/leonardo.jpg
+resume: /docs/Resume.pdf
+url: https://leogrupioni.com
+description: >-
+  Co-founder & CPO at Peacore and M.Sc. student at POLI-USP, researching deep learning
+  for environmental monitoring in the Amazon.
+
+# Shown under the name on the home page.
+roles:
+  - title: Co-founder & CPO
+    org: Peacore
+    url: https://peacore.com.br
+  - title: M.Sc. student
+    org: POLI-USP
+    url: https://www.poli.usp.br
+
+# Markdown. Blank lines start new paragraphs.
+bio: |
+  I build software and study deep learning. At [Peacore](https://peacore.com.br), the software house I
+  co-founded with two partners, I lead product and work as a full-stack engineer, shipping web platforms
+  and AI systems for startups, NGOs and enterprises.
+
+  I'm also an M.Sc. student in Computer Engineering at the Polytechnic School of the University of
+  São Paulo (POLI-USP). My research applies deep learning to environmental monitoring, mostly detecting
+  mining and other environmental impacts in the Brazilian Amazon from satellite imagery. I also work on
+  core deep learning questions such as test-time training, robustness and AI-generated image detection.
+
+  Before that I earned a B.S. in Computer Science from PUC-SP, where I co-founded the competitive
+  programming team and the PUC Tech student league.
+
+interests:
+  - Deep learning for remote sensing
+  - Environmental monitoring in the Amazon
+  - Robustness & adversarial ML
+  - Test-time training
+  - AI-generated image detection
+
+# Any label works. Empty or missing entries are simply not shown.
+socials:
+  - label: GitHub
+    url: https://github.com/leonardogrupioni
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/leonardo-grupioni
+  - label: Email
+    url: mailto:leofgrupioni@gmail.com
+  # - label: Google Scholar
+  #   url: https://scholar.google.com/citations?user=...
+  # - label: ORCID
+  #   url: https://orcid.org/...
+  # - label: Lattes
+  #   url: http://lattes.cnpq.br/...
