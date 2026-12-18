@@ -3,8 +3,14 @@ import { Links, PageHeader, Section, SmartLink } from "@/components/ui";
 import { getCV, getProfile } from "@/lib/content";
 import { formatDate, formatRange } from "@/lib/format";
 import type { CV } from "@/lib/schemas";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "CV" };
+export const metadata: Metadata = pageMetadata({
+  title: "CV",
+  description:
+    "Curriculum vitae of Leonardo Grupioni: co-founder and CPO at Peacore, M.Sc. student at POLI-USP, B.S. in Computer Science from PUC-SP.",
+  path: "/cv/",
+});
 
 type Item = CV["education"][number];
 

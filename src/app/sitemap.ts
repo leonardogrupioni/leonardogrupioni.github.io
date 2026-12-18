@@ -12,10 +12,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["talks/", getTalks().length],
   ];
   const pages = ["", "cv/", ...sections.filter(([, n]) => n > 0).map(([p]) => p)];
-  const detail = [
-    ...getPublications().filter((p) => p.hasBody).map((p) => `research/${p.slug}/`),
-    ...getProjects().filter((p) => p.hasBody).map((p) => `projects/${p.slug}/`),
-    ...getWriting().filter((p) => p.hasBody && !p.externalUrl).map((p) => `writing/${p.slug}/`),
+  const detail: { path: string; date?: string }[] = [
+    ...getPublications().filter((p) => p.hasBody).map((p) => ({ path: `research/${p.slug}/`, date: p.date })),
+    ...getProjects().filter((p) => p.hasBody).map((p) => ({ path: `projects/${p.slug}/` })),
+    ...getWriting()
+      .filter((p) => p.hasBody && !p.externalUrl)
+      .map((p) => ({ path: `writing/${p.slug}/`, date: p.date })),
   ];
-  return [...pages, ...detail].map((path) => ({ url: `${base}/${path}` }));
+  return [
+    ...pages.map((path) => ({ url: `${base}/${path}`, priority: path === "" ? 1 : 0.8 })),
+    ...detail.map(({ path, date }) => ({
+      url: `${base}/${path}`,
+      priority: 0.6,
+      ...(date && date.length === 10 ? { lastModified: date } : {}),
+    })),
+  ];
 }

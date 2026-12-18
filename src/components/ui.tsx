@@ -6,15 +6,19 @@ export function SmartLink({
   href,
   children,
   className,
+  rel,
 }: {
   href: string;
   children: React.ReactNode;
   className?: string;
+  /** Extra rel values, e.g. "me" for profiles that identify the site owner. */
+  rel?: string;
 }) {
   if (isExternal(href) || /\.(pdf|zip)$/i.test(href)) {
     const newTab = !href.startsWith("mailto:");
+    const rels = [rel, newTab && "noopener noreferrer"].filter(Boolean).join(" ") || undefined;
     return (
-      <a href={href} className={className} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      <a href={href} className={className} rel={rels} {...(newTab ? { target: "_blank" } : {})}>
         {children}
       </a>
     );

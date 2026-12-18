@@ -5,6 +5,7 @@ import { BackLink, Links, Prose } from "@/components/ui";
 import { getProjects, staticParams } from "@/lib/content";
 import { formatRange } from "@/lib/format";
 import { renderMarkdown } from "@/lib/markdown";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,7 +16,9 @@ const find = (slug: string) => getProjects().find((p) => p.slug === slug && p.ha
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = find((await params).slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  return project
+    ? pageMetadata({ title: project.title, description: project.summary, path: `/projects/${project.slug}/` })
+    : {};
 }
 
 export default async function ProjectPage({ params }: Props) {

@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import { ProjectList } from "@/components/items";
 import { Empty, PageHeader, SmartLink } from "@/components/ui";
 import { getProjects } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata: Metadata = pageMetadata({
+  title: "Projects",
+  description:
+    "Projects by Leonardo Grupioni: deep learning research on the Amazon and full-stack platforms built at Peacore.",
+  path: "/projects/",
+});
 
 export default function ProjectsPage() {
   const projects = getProjects();

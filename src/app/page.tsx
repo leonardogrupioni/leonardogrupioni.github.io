@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import { JsonLd } from "@/components/json-ld";
 import { ProjectList, PublicationItem, Row, WritingItem } from "@/components/items";
 import { Html, Section, SmartLink } from "@/components/ui";
 import { getNews, getProfile, getProjects, getPublications, getWriting } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { renderInline, renderMarkdown } from "@/lib/markdown";
+import { pageMetadata, personJsonLd, websiteJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({ path: "/", type: "profile" });
 
 const NEWS_ON_HOME = 6;
 
@@ -22,6 +27,7 @@ export default async function Home() {
   let i = 1;
   return (
     <>
+      <JsonLd data={[personJsonLd(), websiteJsonLd()]} />
       <section className="rise flex flex-col gap-6 sm:flex-row sm:items-end sm:gap-8">
         <Image
           src={profile.avatar}
@@ -56,7 +62,7 @@ export default async function Home() {
 
         <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
           {links.map((l) => (
-            <SmartLink key={l.url} href={l.url} className="link">
+            <SmartLink key={l.url} href={l.url} className="link" rel={l.url.startsWith("http") ? "me" : undefined}>
               {l.label}
             </SmartLink>
           ))}

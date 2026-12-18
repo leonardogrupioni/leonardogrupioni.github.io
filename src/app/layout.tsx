@@ -6,6 +6,7 @@ import { SiteHeader, type NavItem } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme";
 import { SmartLink } from "@/components/ui";
 import { getProfile, getProjects, getPublications, getTalks, getWriting } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
@@ -13,20 +14,34 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 const profile = getProfile();
 
 export const metadata: Metadata = {
+  ...pageMetadata({ path: "/" }),
   metadataBase: new URL(profile.url),
-  title: { default: `${profile.name}`, template: `%s · ${profile.name}` },
-  description: profile.description,
+  title: { default: `${profile.name} · ${profile.tagline}`, template: `%s · ${profile.name}` },
+  applicationName: profile.name,
   authors: [{ name: profile.fullName, url: profile.url }],
-  openGraph: {
-    type: "website",
-    siteName: profile.name,
-    title: profile.name,
-    description: profile.description,
-    images: [{ url: profile.avatar }],
-  },
-  twitter: { card: "summary", title: profile.name, description: profile.description },
-  icons: { icon: "/icon.svg" },
+  creator: profile.fullName,
+  robots: { index: true, follow: true },
+  icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
+  formatDetection: { telephone: false },
 };
+
+/**
+ * GitHub Pages can't send security headers, so the policy goes in a <meta> tag.
+ * Next's static export inlines bootstrap scripts, hence 'unsafe-inline'; everything
+ * else is locked to this origin. Production only: the dev server needs eval and websockets.
+ */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
 
 export const viewport: Viewport = {
   themeColor: [
@@ -49,6 +64,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+      <head>
+        {process.env.NODE_ENV === "production" && <meta httpEquiv="Content-Security-Policy" content={CSP} />}
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+      </head>
       <body className="font-sans">
         <ThemeProvider>
           <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50">

@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import { PublicationItem } from "@/components/items";
 import { Empty, PageHeader } from "@/components/ui";
 import { getPublications } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Research" };
+export const metadata: Metadata = pageMetadata({
+  title: "Research",
+  description:
+    "Publications by Leonardo Grupioni on deep learning for environmental monitoring in the Amazon, mining detection from satellite imagery, robustness and test-time training.",
+  path: "/research/",
+});
 
 export default function ResearchPage() {
   const pubs = getPublications();

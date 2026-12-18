@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import { WritingItem } from "@/components/items";
 import { Empty, PageHeader } from "@/components/ui";
 import { getWriting } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Writing" };
+export const metadata: Metadata = pageMetadata({
+  title: "Writing",
+  description:
+    "Notes and articles by Leonardo Grupioni on deep learning, software and building products.",
+  path: "/writing/",
+});
 
 export default function WritingPage() {
   const posts = getWriting();
