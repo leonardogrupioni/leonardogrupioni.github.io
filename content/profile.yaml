@@ -10,7 +10,8 @@ location:
   en: São Paulo, Brazil
   pt: São Paulo, Brasil
 email: leofgrupioni@gmail.com
-avatar: /img/leonardo.jpg
+avatar: /img/leonardo.jpg             # dark theme, and the photo used in SEO metadata
+avatarLight: /img/leonardo_light.jpg  # light theme (optional); same size and framing
 resume: /docs/Resume.pdf
 url: https://leogrupioni.com
 description:
@@ -43,7 +44,8 @@ bio:
     core deep learning questions such as test-time training, robustness and AI-generated image detection.
 
     Before that I earned a B.S. in Computer Science from PUC-SP, where I co-founded the competitive
-    programming team and the PUC Tech student league.
+    programming team and [PUC Tech](https://www.puctech.com.br/), the university's first science and
+    technology league.
   pt: |
     Construo software e estudo deep learning. Na [Peacore](https://peacore.com.br), a software house que
     fundei com dois sócios, lidero a área de produto e atuo como engenheiro full-stack, entregando
@@ -56,7 +58,8 @@ bio:
     de imagens geradas por IA.
 
     Antes disso, me formei em Ciência da Computação na PUC-SP, onde cofundei a equipe de programação
-    competitiva e a liga estudantil PUC Tech.
+    competitiva e a [PUC Tech](https://www.puctech.com.br/), a primeira liga de ciência e tecnologia
+    da PUC-SP.
 
 # Any label works. Empty or missing entries are simply not shown.
 socials:

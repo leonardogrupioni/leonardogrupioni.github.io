@@ -1,4 +1,26 @@
-Projeto de iniciação científica (PIBIC-CEPE) na PUC-SP: projeto e construção de rastreadores solares autônomos para otimizar a captação de energia.
+Um painel solar fixo fica de frente para o sol só em uma pequena parte do dia. Um rastreador gira o painel para acompanhá-lo, mas os motores também gastam energia. Neste projeto de um ano, orientado pelo Prof. Marco Antônio Assis de Melo, estudei como fazer isso com peças baratas e fáceis de encontrar.
 
-- Premiado como **Melhor Projeto de Iniciação Científica** no 33º Congresso de Iniciação Científica da PUC-SP (2024).
-- Apresentado na Campus Party Brasil, representando a iniciativa Life4Sec.
+<figure>
+  <img src="/img/projects/solar-tracker-prototype.webp" width="505" height="539" alt="Pequeno painel solar sobre uma base motorizada feita de Lego, com fios aparentes" />
+  <figcaption>O protótipo em escala reduzida, com base de Lego, usado para testar os dois algoritmos.</figcaption>
+</figure>
+
+## Duas formas de seguir o sol
+
+- **Reagir à luz**: dois sensores de luz (LDRs) indicam ao controlador qual lado está mais claro, e o painel gira para ele. Adapta-se às condições reais, mas se move o tempo todo.
+- **Seguir uma programação**: o painel vai para posições predefinidas ao longo da trajetória esperada do sol. Move-se menos, então os motores gastam menos energia.
+
+Escrevi o firmware dos dois e testei ambos no protótipo menor.
+
+## O sistema off-grid
+
+<figure>
+  <img src="/img/projects/solar-tracker-off-grid.webp" width="624" height="620" alt="Painel solar grande sobre um carrinho de laboratório, com controlador de carga e bateria na prateleira de baixo" />
+  <figcaption>O sistema off-grid de 155 W, montado em um carrinho de laboratório para os testes.</figcaption>
+</figure>
+
+Em paralelo, montei um sistema off-grid em tamanho real. O painel recebido por doação deveria entregar até 5 A e não passava de 2 A sob sol pleno, então diagnostiquei o problema e o substituí por um painel de 155 W e uma bateria nova de 12 V. O novo conjunto funcionou como esperado.
+
+## Resultado
+
+O projeto venceu como **melhor projeto de iniciação científica** no 33º Congresso de Iniciação Científica da PUC-SP, e eu o apresentei na Campus Party Brasil. A estrutura mecânica para o painel em tamanho real ficou como trabalho futuro, então o rastreamento foi validado no protótipo e o ganho de energia em escala real não foi medido.

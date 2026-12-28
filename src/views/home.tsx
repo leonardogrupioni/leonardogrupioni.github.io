@@ -31,14 +31,21 @@ export async function Home({ locale }: { locale: Locale }) {
     <>
       <JsonLd data={[personJsonLd(locale), websiteJsonLd(locale)]} />
       <section className="rise flex flex-col gap-6 sm:flex-row sm:items-end sm:gap-8">
-        <Image
-          src={profile.avatar}
-          alt={profile.name}
-          width={352}
-          height={352}
-          priority
-          className="size-32 shrink-0 rounded-2xl object-cover sm:size-44"
-        />
+        {/* Both photos load up front so switching themes is instant; CSS shows one of them. */}
+        {[
+          { src: profile.avatarLight ?? profile.avatar, show: "dark:hidden" },
+          { src: profile.avatar, show: "hidden dark:block" },
+        ].map(({ src, show }) => (
+          <Image
+            key={show}
+            src={src}
+            alt={profile.name}
+            width={352}
+            height={352}
+            loading="eager"
+            className={`size-32 shrink-0 rounded-2xl object-cover sm:size-44 ${show}`}
+          />
+        ))}
         <div className="pb-1">
           <h1 className="text-3xl font-semibold tracking-tight">{profile.name}</h1>
           <ul className="mt-2 space-y-0.5 text-muted">

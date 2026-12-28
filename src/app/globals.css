@@ -129,6 +129,18 @@
   border: 1px solid var(--line);
 }
 
+.prose figure img {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  max-height: 32rem;
+  width: auto;
+}
+/* Wide tables scroll inside the page instead of stretching it on phones. */
+.prose table {
+  display: block;
+  overflow-x: auto;
+}
+
 /* Code highlighting (rehype-pretty-code, light/dark) */
 [data-rehype-pretty-code-figure] code[data-theme] span {
   color: var(--shiki-light);

@@ -37,6 +37,9 @@ const base = {
   links: z.array(link).default([]),
 };
 
+/** Sections of the research page, in display order. Their texts live in i18n.ts. */
+export const PUBLICATION_AREAS = ["amazon", "security"] as const;
+
 export const projectSchema = z.object({
   ...base,
   summary: text,
@@ -57,6 +60,8 @@ export const publicationSchema = z.object({
   /** Short venue label shown in lists, e.g. "WCAMA @ CSBC 2026". */
   venue: text,
   venueFull: text.optional(),
+  /** Section of the research page. */
+  area: z.enum(PUBLICATION_AREAS),
   year: z.number(),
   date: dateString.optional(),
   type: z.enum(["conference", "workshop", "journal", "thesis", "preprint", "manuscript"]),
@@ -96,6 +101,8 @@ export const profileSchema = z.object({
   location: text,
   email: z.string().optional(),
   avatar: z.string(),
+  /** Photo for the light theme. Without it, `avatar` is used in both. */
+  avatarLight: z.string().optional(),
   resume: z.string().optional(),
   url: z.string(),
   description: text,

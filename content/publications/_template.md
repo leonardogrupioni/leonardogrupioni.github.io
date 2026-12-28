@@ -10,6 +10,7 @@ venueFull: Full name of the conference or journal
 year: 2027
 date: "2027-06"                      # optional, for ordering within a year
 type: conference                     # conference | workshop | journal | thesis | preprint | manuscript
+area: amazon                         # amazon | security (section of the research page)
 status: published                    # published | accepted | under-review | in-preparation
 award: Best Paper Award              # optional
 note: { en: Co-author, pt: Coautor }  # optional small note

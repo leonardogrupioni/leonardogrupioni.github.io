@@ -48,17 +48,28 @@ const en = {
   research: {
     title: "Research",
     description:
-      "Publications by Leonardo Grupioni on deep learning for environmental monitoring in the Amazon, mining detection from satellite imagery, robustness and test-time training.",
+      "Publications by Leonardo Grupioni on deep learning for environmental monitoring in the Amazon, mining detection from satellite imagery and model robustness.",
     intro:
-      "Deep learning for environmental monitoring, especially detecting mining and other environmental impacts in the Brazilian Amazon from satellite imagery, plus core questions in deep learning such as test-time training, robustness and AI-generated image detection.",
+      "I study how well deep learning models hold up outside the benchmark. Most of my work is on detecting mining in the Amazon from satellite images, and much of it asks what a model has really learned behind a good score.",
+    areas: {
+      amazon: {
+        title: "Mining in the Amazon",
+        intro:
+          "One line of work in three steps: a first detector, a dataset that shows where detectors fail, and an analysis of why. It continues in my M.Sc. at POLI-USP, which compares deep learning and classical machine learning for detecting environmental impacts in the rainforest, with a CAPES fellowship.",
+      },
+      security: {
+        title: "Network security",
+        intro: "A collaboration on detecting attacks in industrial sensor networks.",
+      },
+    },
     empty: "No publications yet.",
     cite: "Cite",
   },
   projects: {
     title: "Projects",
     description:
-      "Projects by Leonardo Grupioni: deep learning research on the Amazon and full-stack platforms built at Peacore.",
-    intro: ["Research, client work at", ", and things I built along the way."],
+      "Projects by Leonardo Grupioni: hardware, IoT and high-performance computing.",
+    intro: "Hardware and high-performance computing projects from my undergraduate research at PUC-SP.",
     empty: "No projects yet.",
     facts: { when: "When", context: "Context", role: "Role", stack: "Stack", result: "Result" },
   },
@@ -118,17 +129,28 @@ const pt: Dictionary = {
   research: {
     title: "Pesquisa",
     description:
-      "Publicações de Leonardo Grupioni sobre deep learning para monitoramento ambiental na Amazônia, detecção de mineração em imagens de satélite, robustez e test-time training.",
+      "Publicações de Leonardo Grupioni sobre deep learning para monitoramento ambiental na Amazônia, detecção de mineração em imagens de satélite e robustez de modelos.",
     intro:
-      "Deep learning para monitoramento ambiental, em especial a detecção de mineração e outros impactos ambientais na Amazônia brasileira a partir de imagens de satélite, além de questões centrais de deep learning como test-time training, robustez e detecção de imagens geradas por IA.",
+      "Estudo como modelos de deep learning se comportam fora do benchmark. A maior parte do meu trabalho é sobre detectar mineração na Amazônia em imagens de satélite, e boa parte dele pergunta o que o modelo realmente aprendeu por trás de um bom resultado.",
+    areas: {
+      amazon: {
+        title: "Mineração na Amazônia",
+        intro:
+          "Uma linha de pesquisa em três passos: um primeiro detector, um dataset que mostra onde os detectores falham e uma análise do porquê. Ela continua no meu mestrado na POLI-USP, que compara deep learning e machine learning clássico na detecção de impactos ambientais na floresta, com bolsa CAPES.",
+      },
+      security: {
+        title: "Segurança de redes",
+        intro: "Uma colaboração sobre detecção de ataques em redes de sensores industriais.",
+      },
+    },
     empty: "Nenhuma publicação ainda.",
     cite: "Como citar",
   },
   projects: {
     title: "Projetos",
     description:
-      "Projetos de Leonardo Grupioni: pesquisa em deep learning na Amazônia e plataformas full-stack construídas na Peacore.",
-    intro: ["Pesquisa, projetos para clientes na", " e outras coisas que construí pelo caminho."],
+      "Projetos de Leonardo Grupioni: hardware, IoT e computação de alto desempenho.",
+    intro: "Projetos de hardware e computação de alto desempenho das minhas iniciações científicas na PUC-SP.",
     empty: "Nenhum projeto ainda.",
     facts: { when: "Quando", context: "Contexto", role: "Papel", stack: "Stack", result: "Resultado" },
   },

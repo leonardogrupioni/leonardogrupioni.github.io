@@ -1,3 +1,0 @@
-- Introduzi um protocolo e dataset de pares controlados que elimina os confundidores de resolução, compressão e conteúdo dos benchmarks de detecção de imagens geradas por IA.
-- Gerei 880 imagens sintéticas (desenho 2×2: 2 geradores × 2 níveis de condicionamento), cada uma pareada 1:1 com uma de 220 fotos reais de pugs.
-- Isolei um confundidor de vazamento do pré-treino no ImageNet usando um recorte de controle com 20 fotos não contaminadas; avaliação com validação cruzada, teste entre geradores e Grad-CAM.

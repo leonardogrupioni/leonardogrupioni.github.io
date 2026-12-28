@@ -89,12 +89,13 @@ education:
 
 activities:
   - title: { en: "Ex-President, Co-founder and Advisor", pt: "Ex-presidente, cofundador e conselheiro" }
-    org: PUC Tech League (PUC-SP)
+    org: PUC Tech (PUC-SP)
+    orgUrl: https://www.puctech.com.br/
     start: "2024-03"
     end: present
     summary:
-      en: Student-run tech league bridging academia and industry through workshops, talks and academic weeks, impacting 50+ students.
-      pt: Liga estudantil de tecnologia que aproxima a academia do mercado com workshops, palestras e semanas acadêmicas, impactando mais de 50 alunos.
+      en: The first science and technology league at PUC-SP, bridging academia and industry through workshops, talks and academic weeks, impacting 50+ students.
+      pt: Primeira liga de ciência e tecnologia da PUC-SP, que aproxima a academia do mercado com workshops, palestras e semanas acadêmicas, impactando mais de 50 alunos.
   - title: { en: "Undergraduate Researcher, Co-author", pt: "Pesquisador de iniciação científica, coautor" }
     org: { en: "GPU Optimization of Floyd-Warshall, PUC-SP", pt: "Otimização do Floyd-Warshall em GPU, PUC-SP" }
     start: "2024-08"

@@ -1,3 +1,0 @@
-- Propus o **Adaptive-k**: cada ponto de teste recebe o seu próprio tamanho de vizinhança $k$, definido pela confiança do próprio modelo.
-- Igualei a acurácia de um baseline com $k$ fixo cuidadosamente ajustado usando 93% menos vizinhos e pulando a adaptação em 83% dos pontos de teste.
-- Validado em 12 tamanhos de modelo e 5 seeds no benchmark de test-time training em MNIST de Hubert et al.
