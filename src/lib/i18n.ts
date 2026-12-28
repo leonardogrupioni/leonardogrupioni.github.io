@@ -55,7 +55,7 @@ const en = {
       amazon: {
         title: "Mining in the Amazon",
         intro:
-          "One line of work in three steps: a first detector, a dataset that shows where detectors fail, and an analysis of why. It continues in my M.Sc. at POLI-USP, which compares deep learning and classical machine learning for detecting environmental impacts in the rainforest, with a CAPES fellowship.",
+          "One line of work in three steps: a first detector, a dataset that shows where detectors fail, and an analysis of why. It continues in my M.Sc. at POLI-USP, funded by a CAPES fellowship, where I compare deep learning and classical machine learning for detecting environmental impacts in the rainforest.",
       },
       security: {
         title: "Network security",
@@ -71,7 +71,7 @@ const en = {
       "Projects by Leonardo Grupioni: hardware, IoT and high-performance computing.",
     intro: "Hardware and high-performance computing projects from my undergraduate research at PUC-SP.",
     empty: "No projects yet.",
-    facts: { when: "When", context: "Context", role: "Role", stack: "Stack", result: "Result" },
+    facts: { when: "When", context: "Context", role: "Role", stack: "Tools", result: "Result" },
   },
   writing: {
     title: "Writing",
@@ -117,7 +117,7 @@ const pt: Dictionary = {
   months: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
   present: "Atual",
   now: "hoje",
-  status: { published: null, accepted: "aceito", "under-review": "em revisão", "in-preparation": "em preparação" },
+  status: { published: null, accepted: "aceito", "under-review": "em avaliação", "in-preparation": "em preparação" },
   home: {
     news: "Novidades",
     research: "Pesquisa em destaque",
@@ -131,16 +131,16 @@ const pt: Dictionary = {
     description:
       "Publicações de Leonardo Grupioni sobre deep learning para monitoramento ambiental na Amazônia, detecção de mineração em imagens de satélite e robustez de modelos.",
     intro:
-      "Estudo como modelos de deep learning se comportam fora do benchmark. A maior parte do meu trabalho é sobre detectar mineração na Amazônia em imagens de satélite, e boa parte dele pergunta o que o modelo realmente aprendeu por trás de um bom resultado.",
+      "Estudo até que ponto modelos de deep learning continuam funcionando bem fora dos benchmarks. A maior parte do meu trabalho trata da detecção de mineração na Amazônia em imagens de satélite, e boa parte investiga o que o modelo realmente aprendeu por trás de um bom resultado.",
     areas: {
       amazon: {
         title: "Mineração na Amazônia",
         intro:
-          "Uma linha de pesquisa em três passos: um primeiro detector, um dataset que mostra onde os detectores falham e uma análise do porquê. Ela continua no meu mestrado na POLI-USP, que compara deep learning e machine learning clássico na detecção de impactos ambientais na floresta, com bolsa CAPES.",
+          "Uma linha de pesquisa em três etapas: um primeiro detector, um dataset que mostra onde os detectores falham e uma análise dos motivos. Ela continua no meu mestrado na POLI-USP, com bolsa CAPES, em que comparo deep learning e machine learning clássico na detecção de impactos ambientais na floresta.",
       },
       security: {
         title: "Segurança de redes",
-        intro: "Uma colaboração sobre detecção de ataques em redes de sensores industriais.",
+        intro: "Uma colaboração sobre a detecção de ataques em redes de sensores industriais.",
       },
     },
     empty: "Nenhuma publicação ainda.",
@@ -150,14 +150,14 @@ const pt: Dictionary = {
     title: "Projetos",
     description:
       "Projetos de Leonardo Grupioni: hardware, IoT e computação de alto desempenho.",
-    intro: "Projetos de hardware e computação de alto desempenho das minhas iniciações científicas na PUC-SP.",
+    intro: "Projetos de hardware e de computação de alto desempenho que desenvolvi na iniciação científica, na PUC-SP.",
     empty: "Nenhum projeto ainda.",
-    facts: { when: "Quando", context: "Contexto", role: "Papel", stack: "Stack", result: "Resultado" },
+    facts: { when: "Quando", context: "Contexto", role: "Função", stack: "Tecnologias", result: "Resultado" },
   },
   writing: {
     title: "Textos",
-    description: "Notas e artigos de Leonardo Grupioni sobre deep learning, software e construção de produtos.",
-    intro: "Notas e artigos sobre deep learning, software e construção de produtos.",
+    description: "Notas e artigos de Leonardo Grupioni sobre deep learning, software e desenvolvimento de produtos.",
+    intro: "Notas e artigos sobre deep learning, software e desenvolvimento de produtos.",
     empty: "Nada publicado ainda.",
   },
   talks: {

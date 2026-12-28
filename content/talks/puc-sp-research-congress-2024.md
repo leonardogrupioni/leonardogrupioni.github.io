@@ -1,7 +1,7 @@
 ---
 title:
-  en: Development of Autonomous Solar Trackers
-  pt: Desenvolvimento de rastreadores solares autônomos
+  en: Development of an Autonomous Solar Tracker
+  pt: Desenvolvimento de um rastreador solar autônomo
 event:
   en: 33rd PUC-SP Research Congress
   pt: 33º Congresso de Iniciação Científica da PUC-SP

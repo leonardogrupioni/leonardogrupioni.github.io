@@ -34,7 +34,7 @@ roles:
 # Markdown. Blank lines start new paragraphs.
 bio:
   en: |
-    I build software and study deep learning. At [Peacore](https://peacore.com.br), the software house I
+    I build software and do research in deep learning. At [Peacore](https://peacore.com.br), the software house I
     co-founded with two partners, I lead product and work as a full-stack engineer, shipping web platforms
     and AI systems for startups, NGOs and enterprises.
 
@@ -47,18 +47,18 @@ bio:
     programming team and [PUC Tech](https://www.puctech.com.br/), the university's first science and
     technology league.
   pt: |
-    Construo software e estudo deep learning. Na [Peacore](https://peacore.com.br), a software house que
-    fundei com dois sócios, lidero a área de produto e atuo como engenheiro full-stack, entregando
-    plataformas web e sistemas de IA para startups, ONGs e empresas.
+    Desenvolvo software e pesquiso deep learning. Na [Peacore](https://peacore.com.br), software house que
+    cofundei com dois sócios, lidero a área de produto e atuo como engenheiro full-stack, desenvolvendo
+    plataformas web e sistemas de IA para startups, ONGs e grandes empresas.
 
     Também sou mestrando em Engenharia de Computação na Escola Politécnica da Universidade de São Paulo
     (POLI-USP). Minha pesquisa aplica deep learning ao monitoramento ambiental, principalmente à detecção
     de mineração e de outros impactos ambientais na Amazônia brasileira a partir de imagens de satélite.
-    Também trabalho com questões centrais de deep learning, como test-time training, robustez e detecção
+    Também pesquiso questões fundamentais de deep learning, como test-time training, robustez e detecção
     de imagens geradas por IA.
 
     Antes disso, me formei em Ciência da Computação na PUC-SP, onde cofundei a equipe de programação
-    competitiva e a [PUC Tech](https://www.puctech.com.br/), a primeira liga de ciência e tecnologia
+    competitiva e a [PUC Tech](https://www.puctech.com.br/), primeira liga de ciência e tecnologia
     da PUC-SP.
 
 # Any label works. Empty or missing entries are simply not shown.

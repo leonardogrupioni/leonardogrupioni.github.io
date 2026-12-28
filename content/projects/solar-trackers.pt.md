@@ -8,9 +8,9 @@ Um painel solar fixo fica de frente para o sol só em uma pequena parte do dia. 
 ## Duas formas de seguir o sol
 
 - **Reagir à luz**: dois sensores de luz (LDRs) indicam ao controlador qual lado está mais claro, e o painel gira para ele. Adapta-se às condições reais, mas se move o tempo todo.
-- **Seguir uma programação**: o painel vai para posições predefinidas ao longo da trajetória esperada do sol. Move-se menos, então os motores gastam menos energia.
+- **Seguir uma programação de horários**: o painel vai para posições predefinidas ao longo da trajetória esperada do sol. Como se move menos, os motores gastam menos energia.
 
-Escrevi o firmware dos dois e testei ambos no protótipo menor.
+Escrevi o firmware das duas versões e testei ambas no protótipo em escala reduzida.
 
 ## O sistema off-grid
 
@@ -23,4 +23,4 @@ Em paralelo, montei um sistema off-grid em tamanho real. O painel recebido por d
 
 ## Resultado
 
-O projeto venceu como **melhor projeto de iniciação científica** no 33º Congresso de Iniciação Científica da PUC-SP, e eu o apresentei na Campus Party Brasil. A estrutura mecânica para o painel em tamanho real ficou como trabalho futuro, então o rastreamento foi validado no protótipo e o ganho de energia em escala real não foi medido.
+O projeto ganhou o prêmio de **melhor projeto de iniciação científica** no 33º Congresso de Iniciação Científica da PUC-SP, e eu o apresentei na Campus Party Brasil. A estrutura mecânica para o painel em tamanho real ficou como trabalho futuro. Por isso, o rastreamento foi validado no protótipo e o ganho de energia em escala real não foi medido.

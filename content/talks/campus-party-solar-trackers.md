@@ -1,7 +1,7 @@
 ---
 title:
-  en: Autonomous solar trackers (Life4Sec)
-  pt: Rastreadores solares autônomos (Life4Sec)
+  en: Autonomous solar tracker (Life4Sec)
+  pt: Rastreador solar autônomo (Life4Sec)
 # TODO: check the edition number and date
 event: Campus Party Brasil 14
 date: "2024"

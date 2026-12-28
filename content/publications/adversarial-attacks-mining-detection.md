@@ -11,8 +11,8 @@ area: amazon
 featured: true
 tags: [adversarial ML, robustness, remote sensing, Amazon]
 summary:
-  en: "A mining detector with 0.993 AUC looks ready to use. Attacking it showed that it had learned a shortcut based on fine texture, and that it is far easier to trigger false alarms than to hide a real mine."
-  pt: "Um detector de mineração com AUC de 0,993 parece pronto para uso. Atacá-lo mostrou que ele aprendeu um atalho baseado em textura fina, e que é muito mais fácil provocar alarmes falsos do que esconder uma mina real."
+  en: "A mining detector with 0.993 AUC looks ready to use. Attacking it showed that it had learned a shortcut based on fine texture, and that it is far easier to trigger false alarms than to hide real mining."
+  pt: "Um detector de mineração com AUC de 0,993 parece pronto para uso. Atacá-lo mostrou que ele aprendeu um atalho baseado em textura fina, e que é muito mais fácil provocar alarmes falsos do que esconder uma área de mineração real."
 links:
   - { label: { en: Paper, pt: Artigo }, url: "https://doi.org/10.5753/sbseg_estendido.2026.33861" }
   - { label: { en: Code, pt: Código }, url: "https://github.com/leonardogrupioni/adversarial-attacks-cnn-mining-amazon" }
@@ -58,8 +58,8 @@ Since fine detail is the only thing that changed, the model must be deciding on 
   <figcaption>Fraction of patches flipped in each direction as the perturbation grows.</figcaption>
 </figure>
 
-- **The weakness is asymmetric.** One FGSM step turned every forest patch into "mining" but hid only 5% of real mining. Hiding a mine takes a stronger, iterative attack (PGD).
-- **Small mines are the easiest to hide.** Under PGD at 1/255, evasion was 70% when mining covered less than 20% of the patch and 36% when it covered more than half.
+- **The weakness is asymmetric.** One FGSM step turned every forest patch into "mining" but hid only 5% of real mining. Hiding mining takes a stronger, iterative attack (PGD).
+- **Small mining areas are the easiest to hide.** Under PGD at 1/255, evasion was 70% when mining covered less than 20% of the patch and 36% when it covered more than half.
 
 <figure>
   <img src="/img/research/adversarial-patches.webp" width="989" height="670" alt="Five satellite patches shown without attack, under FGSM and under PGD, each with the predicted probability of mining" />
@@ -68,6 +68,6 @@ Since fine detail is the only thing that changed, the model must be deciding on 
 
 ## What it means
 
-In practice, the cheap attack is not hiding a mine. It is flooding the system with false alarms until the analysts stop trusting it.
+In practice, the cheap attack is not hiding a mining site. It is flooding the system with false alarms until the analysts stop trusting it.
 
-The root cause is in the data. Every negative example is preserved forest, so texture alone separates the classes and the network never had to learn what a mine looks like. The next step is therefore not a defense for this model but a harder dataset, with bare soil, shallow water, farmland, roads and burn scars among the negatives. Adversarial training before that would mostly reinforce the shortcut.
+The root cause is in the data. Every negative example is preserved forest, so texture alone separates the classes and the network never had to learn what mining looks like. The next step is therefore not a defense for this model but a harder dataset, with bare soil, shallow water, farmland, roads and burn scars among the negatives. Adversarial training before that would mostly reinforce the shortcut.

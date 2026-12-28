@@ -15,7 +15,7 @@ featured: true
 tags: [remote sensing, dataset, Amazon, mining]
 summary:
   en: "An open dataset of 2,600 Sentinel-2 images labeled by how much of each one is mining, in 10% intervals, instead of a yes/no label. It lets researchers measure where a detector starts to fail."
-  pt: "Um dataset aberto de 2.600 imagens Sentinel-2 rotuladas pela proporção de mineração em cada uma, em faixas de 10%, em vez de um rótulo de sim ou não. Permite medir a partir de onde um detector começa a falhar."
+  pt: "Um dataset aberto de 2.600 imagens Sentinel-2 rotuladas pela proporção de mineração em cada uma, em faixas de 10%, em vez de um rótulo de sim ou não. Permite medir em que ponto um detector começa a falhar."
 links:
   - { label: { en: Paper, pt: Artigo }, url: "https://doi.org/10.5753/wcama.2026.22440" }
   - { label: Dataset (Zenodo), url: "https://doi.org/10.5281/zenodo.18983646" }

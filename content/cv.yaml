@@ -12,23 +12,23 @@ experience:
     end: present
     bullets:
       - en: Co-founded a technology consulting and software firm, delivering 10+ full-stack and AI-driven projects for startups, non-profits and enterprise clients in HR tech, social impact, finance and education.
-        pt: Cofundei uma empresa de consultoria em tecnologia e software, entregando mais de 10 projetos full-stack e de IA para startups, organizações sem fins lucrativos e grandes empresas nas áreas de RH, impacto social, finanças e educação.
+        pt: Cofundei uma empresa de consultoria em tecnologia e software, com mais de 10 projetos full-stack e de IA entregues a startups, organizações sem fins lucrativos e grandes empresas, nas áreas de RH, impacto social, finanças e educação.
       - en: Work embedded at a SaaS client as Forward Deployed Engineer and Tech Lead, leading a 3-person team on a platform with 45,000+ users (NestJS, Next.js, PostgreSQL, AWS) and reporting to C-level leadership.
-        pt: Atuo alocado em um cliente SaaS como Forward Deployed Engineer e Tech Lead, liderando um time de 3 pessoas em uma plataforma com mais de 45.000 usuários (NestJS, Next.js, PostgreSQL, AWS) e reportando à diretoria.
+        pt: Atuo alocado em um cliente SaaS como Forward Deployed Engineer e Tech Lead, liderando uma equipe de 3 pessoas em uma plataforma com mais de 45.000 usuários (NestJS, Next.js, PostgreSQL, AWS) e reportando à diretoria.
       - en: Architected and built a data platform from scratch (Terraform, Step Functions, Lambda, Athena, QuickSight), with a daily snapshot-based pipeline over 90+ tables and natural-language querying in Portuguese (Amazon Q).
         pt: Projetei e construí do zero uma plataforma de dados (Terraform, Step Functions, Lambda, Athena, QuickSight), com um pipeline diário baseado em snapshots de mais de 90 tabelas e consultas em linguagem natural em português (Amazon Q).
       - en: Led the rebuild of a core product module, shipped in one release with no downtime and backed by 3,500+ automated tests.
-        pt: Liderei a reconstrução de um módulo central do produto, entregue em uma única release sem downtime e com mais de 3.500 testes automatizados.
+        pt: Liderei a reconstrução de um módulo central do produto, entregue de uma só vez, sem interrupção do serviço e com mais de 3.500 testes automatizados.
       - en: Led a full migration to AWS, with keyless CI/CD (GitHub Actions, OIDC, Docker) and security monitoring (GuardDuty, CloudTrail, Config, Macie).
         pt: Liderei a migração completa para a AWS, com CI/CD sem chaves armazenadas (GitHub Actions, OIDC, Docker) e monitoramento de segurança (GuardDuty, CloudTrail, Config, Macie).
       - en: Led technical and data privacy (LGPD) due diligence that enabled enterprise contracts in finance and technology.
-        pt: Liderei due diligences técnicas e de privacidade de dados (LGPD) que viabilizaram contratos corporativos em finanças e tecnologia.
+        pt: Liderei as avaliações técnicas e de privacidade de dados (due diligence, LGPD) que viabilizaram contratos com grandes empresas de finanças e tecnologia.
       - en: Led product and delivery of a payment approval system (NestJS, Next.js, PostgreSQL) handling 10,000+ requests per semester, cutting turnaround from 7 days to 2.
         pt: Liderei o produto e a entrega de um sistema de aprovação de pagamentos (NestJS, Next.js, PostgreSQL) com mais de 10.000 solicitações por semestre, reduzindo o prazo de 7 para 2 dias.
       - en: Led product and delivery of a marketplace and inventory system (FastAPI, React, PostgreSQL) with 500 users and 5,000 items, including a public storefront and an Android app.
         pt: Liderei o produto e a entrega de um marketplace com sistema de inventário (FastAPI, React, PostgreSQL), com 500 usuários e 5.000 itens, vitrine pública e app Android.
       - en: Architected an offline-capable field-operations platform for remote teams, from 36 feature specifications to working web and mobile prototypes.
-        pt: Projetei uma plataforma de operações de campo com suporte offline para equipes remotas, de 36 especificações de funcionalidades a protótipos web e mobile funcionais.
+        pt: Projetei uma plataforma de operações de campo com funcionamento offline para equipes remotas, de 36 especificações de funcionalidades a protótipos web e mobile funcionais.
       - en: Delivered a market entry study of 100+ companies for an international organization, and an academic grading platform for 800+ students.
         pt: Entreguei um estudo de entrada no mercado com mais de 100 empresas para uma organização internacional e uma plataforma de notas para mais de 800 alunos.
 
@@ -77,8 +77,8 @@ education:
     start: "2022"
     end: "2025"
     summary:
-      en: "GPA 3.50/4.00. Senior thesis: Mining Detection in the Amazon using Computer Vision and Deep Learning (published, REIC-SBC 2026)."
-      pt: "GPA 3,50/4,00. TCC: Mining Detection in the Amazon using Computer Vision and Deep Learning (publicado na REIC-SBC 2026)."
+      en: "GPA 3.50/4.00. Senior thesis: Detecting Mining in the Amazon Using Computer Vision and Convolutional Neural Networks (published, REIC-SBC 2026)."
+      pt: "Média (GPA) 3,50/4,00. TCC: Detecção de Garimpo na Amazônia com Visão Computacional e Redes Neurais Convolucionais (publicado na REIC-SBC 2026)."
     bullets:
       - en: Co-founder and competitor, PUC-SP ICPC competitive programming team.
         pt: Cofundador e competidor da equipe de programação competitiva (ICPC) da PUC-SP.
@@ -101,7 +101,7 @@ activities:
     start: "2024-08"
     end: "2025-08"
   - title: { en: "Undergraduate Researcher (PIBIC-CEPE)", pt: "Pesquisador de iniciação científica (PIBIC-CEPE)" }
-    org: { en: "Autonomous Solar Trackers, PUC-SP", pt: "Rastreadores solares autônomos, PUC-SP" }
+    org: { en: "Autonomous Solar Tracker, PUC-SP", pt: "Rastreador solar autônomo, PUC-SP" }
     start: "2023-08"
     end: "2024-08"
 

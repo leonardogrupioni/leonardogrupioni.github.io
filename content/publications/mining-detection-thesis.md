@@ -17,7 +17,7 @@ note:
 tags: [deep learning, computer vision, Amazon, mining]
 summary:
   en: "How far can plain RGB satellite images go in detecting mining? On 111,584 Sentinel-2 images, a fine-tuned EfficientNet-B0 reached 85.92% accuracy and 0.937 AUC, about 13 points above classical models and a shallow CNN."
-  pt: "Até onde imagens de satélite RGB conseguem ir na detecção de garimpo? Em 111.584 imagens Sentinel-2, uma EfficientNet-B0 com ajuste fino atingiu 85,92% de acurácia e AUC de 0,937, cerca de 13 pontos acima de modelos clássicos e de uma CNN rasa."
+  pt: "Até onde dá para ir na detecção de garimpo só com imagens de satélite RGB? Em 111.584 imagens Sentinel-2, uma EfficientNet-B0 com ajuste fino atingiu 85,92% de acurácia e AUC de 0,937, cerca de 13 pontos acima de modelos clássicos e de uma CNN rasa."
 links:
   - { label: { en: Paper, pt: Artigo }, url: "https://doi.org/10.5753/reic.2026.7570" }
   - { label: { en: Code, pt: Código }, url: "https://github.com/leonardogrupioni/TCC_CNN_Garimpo_Amazonia" }

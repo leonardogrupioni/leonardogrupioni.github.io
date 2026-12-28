@@ -15,8 +15,8 @@ note:
   pt: "Coautor"
 tags: [intrusion detection, explainability, IIoT]
 summary:
-  en: "Detecting attacks on industrial sensor networks, and checking whether the detector still works on a network layout it has never seen, with noisy data, and for reasons an operator can understand."
-  pt: "Detecção de ataques em redes de sensores industriais, verificando se o detector ainda funciona em uma topologia de rede que nunca viu, com dados ruidosos e por motivos que um operador consiga entender."
+  en: "Detecting attacks on industrial sensor networks, and checking whether the detector still works on a network layout it has never seen, with noisy data, and whether its decisions make sense to an operator."
+  pt: "Detecção de ataques em redes de sensores industriais, verificando se o detector ainda funciona em uma topologia de rede que nunca viu e com dados ruidosos, e se suas decisões fazem sentido para um operador."
 links:
   - { label: { en: Paper, pt: Artigo }, url: "https://doi.org/10.5753/bresci.2026.249405" }
 bibtex: |
