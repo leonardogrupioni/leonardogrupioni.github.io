@@ -122,12 +122,14 @@ skills:
     items: [Python, TypeScript, JavaScript, C/C++, SQL]
   - group: { en: "AI, ML & Computer Vision", pt: "IA, ML e visão computacional" }
     items: [PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, Pandas, NumPy]
+  - group: { en: Databases, pt: Bancos de dados }
+    items: [PostgreSQL, SQL Server, Redis, Supabase, AWS RDS, SQLAlchemy]
   - group: { en: "Web & Backend", pt: "Web e backend" }
-    items: [Next.js, React, Node.js, NestJS, FastAPI, Flask]
-  - group: { en: Data, pt: Dados }
-    items: [PostgreSQL, MongoDB, Redis, Supabase, AWS RDS & S3]
+    items: [Next.js, React, React Native (Expo), Node.js, NestJS, FastAPI, Flask, REST APIs]
   - group: { en: "Cloud & DevOps", pt: "Cloud e DevOps" }
-    items: [AWS, Terraform, Docker, GitHub Actions, Google Earth Engine]
+    items: ["AWS (IAM, EC2, VPC, S3, Lambda, Step Functions, Athena, QuickSight, GuardDuty, CloudTrail)", Azure, GCP, Terraform, Docker, Git, CI/CD (GitHub Actions)]
+  - group: { en: "Data & Automation", pt: "Dados e automação" }
+    items: [ETL pipelines, Amazon Q, Selenium, Google Earth Engine]
 
 languages:
   - { en: Portuguese (native), pt: Português (nativo) }
