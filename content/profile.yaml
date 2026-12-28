@@ -71,7 +71,7 @@ socials:
     url: mailto:leofgrupioni@gmail.com
   # - label: Google Scholar
   #   url: https://scholar.google.com/citations?user=...
-  # - label: ORCID
-  #   url: https://orcid.org/...
-  # - label: Lattes
-  #   url: http://lattes.cnpq.br/...
+  - label: ORCID
+    url: https://orcid.org/0009-0006-1813-5730
+  - label: Lattes
+    url: https://busca-cv-lattes.cnpq.br/curriculo/4070076708573129
